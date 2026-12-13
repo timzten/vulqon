@@ -6,21 +6,36 @@ import vulqon.api.ProcessRegistry;
 import java.nio.file.Path;
 
 public class Main {
+    private static ProcessRegistry registry;
+
     public static void main(String[] args) {
-        try {
-            var registry = new ProcessRegistry();
-            registry.loadDirectory(Path.of("vulqon-examples/src/main/resources"));
+        registry = new ProcessRegistry();
+        registry.loadDirectory(Path.of("vulqon-examples/src/main/resources"));
 
-            var context = new ProcessContext();
-            context.setVariable(ProcessVariables.PV_COUNTER, 1);
-            context.setVariable(ProcessVariables.PV_RESULT, 0);
+        startProblem1();
+        startProblem2();
+    }
 
-            registry.startProcessInstanceByName("Problem 1", context);
+    private static void startProblem1() {
+        var context = new ProcessContext();
+        context.setVariable(ProcessVariables.PV_COUNTER, 1);
+        context.setVariable(ProcessVariables.PV_RESULT, 0);
+        context.setVariable(ProcessVariables.PV_LIMIT, 1000);
 
-            System.out.println("Result: " + context.getVariable(ProcessVariables.PV_RESULT));
-        } catch (RuntimeException e) {
-            System.err.println("The Vulqon process could not be run:");
-            System.err.println(e.getMessage());
-        }
+        registry.startProcessInstanceByName("Problem 1", context);
+
+        System.out.println("Result for problem 1: " + context.getVariable(ProcessVariables.PV_RESULT));
+    }
+
+    private static void startProblem2() {
+        var context = new ProcessContext();
+        context.setVariable(ProcessVariables.PV_PREVIOUS, 1);
+        context.setVariable(ProcessVariables.PV_CURRENT, 1);
+        context.setVariable(ProcessVariables.PV_RESULT, 0);
+        context.setVariable(ProcessVariables.PV_LIMIT, 4000000);
+
+        registry.startProcessInstanceByName("Problem 2", context);
+
+        System.out.println("Result for problem 2: " + context.getVariable(ProcessVariables.PV_RESULT));
     }
 }
