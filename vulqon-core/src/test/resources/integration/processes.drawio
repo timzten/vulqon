@@ -1,0 +1,437 @@
+<mxfile host="drawio-plugin" modified="2026-12-13T17:26:08.383Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36" etag="-tTe6OnUIIoeembtbjLh" version="22.1.22" type="embed" pages="12">
+  <diagram id="w7J1qQEmxrGoswsYu_zZ" name="Test 1">
+    <mxGraphModel dx="923" dy="796" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="l1gpnXxwvdM4Q0Bzuo_E" name="Test 2">
+    <mxGraphModel dx="923" dy="796" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="Start" type="start" id="-WZyudqTR4PQnAO_w1_F-1">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=2;strokeColor=light-dark(#278A58, #6FD4A0);fillColor=light-dark(#3DB87A, #2E9A63);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;" parent="1" vertex="1">
+            <mxGeometry x="300" y="390" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="End" type="end" id="-WZyudqTR4PQnAO_w1_F-2">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;" parent="1" vertex="1">
+            <mxGeometry x="440" y="390" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="-WZyudqTR4PQnAO_w1_F-3">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="-WZyudqTR4PQnAO_w1_F-1" target="-WZyudqTR4PQnAO_w1_F-2" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="370" y="420" as="sourcePoint" />
+              <mxPoint x="470" y="420" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uKXfiMW_SFSkAbfPP03N" name="Test 3">
+    <mxGraphModel dx="923" dy="796" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="1X5zjHFTNH3ONjSFL5TE" name="Test 3">
+    <mxGraphModel dx="923" dy="796" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="JMwUC_HOMmeJQQsdxJUj" name="Test 4">
+    <mxGraphModel dx="923" dy="796" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="Start" type="start" id="51FQCP2avm9yRqljEqvd-1">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=2;strokeColor=light-dark(#278A58, #6FD4A0);fillColor=light-dark(#3DB87A, #2E9A63);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;" parent="1" vertex="1">
+            <mxGeometry x="190" y="190" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="End" type="end" id="51FQCP2avm9yRqljEqvd-3">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;" parent="1" vertex="1">
+            <mxGeometry x="550" y="190" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Increment counter" type="task" className="vulqon.integration.tasks.IncrementCounter" data="" id="51FQCP2avm9yRqljEqvd-4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#2A55B8, #6C8EEF);fillColor=light-dark(#3B6FE0, #3560C4);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=8;" parent="1" vertex="1">
+            <mxGeometry x="330" y="180" width="130" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="51FQCP2avm9yRqljEqvd-5">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="51FQCP2avm9yRqljEqvd-1" target="51FQCP2avm9yRqljEqvd-4" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="370" y="220" as="sourcePoint" />
+              <mxPoint x="270" y="290" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="51FQCP2avm9yRqljEqvd-6">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="51FQCP2avm9yRqljEqvd-4" target="51FQCP2avm9yRqljEqvd-3" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="500" y="320" as="sourcePoint" />
+              <mxPoint x="470" y="220" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="omlauMtk17Pe1leip9TA" name="Test 5">
+    <mxGraphModel dx="967" dy="414" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="Start" type="start" id="W6SYarlV47KVkcpndi1I-1">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=2;strokeColor=light-dark(#278A58, #6FD4A0);fillColor=light-dark(#3DB87A, #2E9A63);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;" parent="1" vertex="1">
+            <mxGeometry x="190" y="190" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="End" type="end" id="W6SYarlV47KVkcpndi1I-2">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;" parent="1" vertex="1">
+            <mxGeometry x="550" y="190" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Increment counter" type="task" className="vulqon.integration.tasks.IncrementCounter" data="{&quot;counter&quot;: 1}" id="W6SYarlV47KVkcpndi1I-3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#2A55B8, #6C8EEF);fillColor=light-dark(#3B6FE0, #3560C4);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=8;" parent="1" vertex="1">
+            <mxGeometry x="330" y="180" width="130" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="W6SYarlV47KVkcpndi1I-4">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="W6SYarlV47KVkcpndi1I-1" target="W6SYarlV47KVkcpndi1I-3" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="370" y="220" as="sourcePoint" />
+              <mxPoint x="270" y="290" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="W6SYarlV47KVkcpndi1I-5">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="W6SYarlV47KVkcpndi1I-3" target="W6SYarlV47KVkcpndi1I-2" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="500" y="320" as="sourcePoint" />
+              <mxPoint x="470" y="220" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="lZ3FilI1KH0zlydjTXM8" name="Test 6">
+    <mxGraphModel dx="536" dy="796" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="Start" type="start" id="JrBMWZ16hfIzAdy6FZol-1">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=2;strokeColor=light-dark(#278A58, #6FD4A0);fillColor=light-dark(#3DB87A, #2E9A63);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;" parent="1" vertex="1">
+            <mxGeometry x="190" y="190" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="End" type="end" id="JrBMWZ16hfIzAdy6FZol-2">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;" parent="1" vertex="1">
+            <mxGeometry x="550" y="190" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Increment counter" type="task" className="vulqon.integration.tasks.UnknownTask" data="" id="JrBMWZ16hfIzAdy6FZol-3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#2A55B8, #6C8EEF);fillColor=light-dark(#3B6FE0, #3560C4);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=8;" parent="1" vertex="1">
+            <mxGeometry x="330" y="180" width="130" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="JrBMWZ16hfIzAdy6FZol-4">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="JrBMWZ16hfIzAdy6FZol-1" target="JrBMWZ16hfIzAdy6FZol-3" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="370" y="220" as="sourcePoint" />
+              <mxPoint x="270" y="290" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="JrBMWZ16hfIzAdy6FZol-5">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="JrBMWZ16hfIzAdy6FZol-3" target="JrBMWZ16hfIzAdy6FZol-2" edge="1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="500" y="320" as="sourcePoint" />
+              <mxPoint x="470" y="220" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="P0LjDZw0DVAcu_aKr8mS" name="Test 7">
+    <mxGraphModel dx="967" dy="440" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="Start" type="start" id="-lOy8ojdcF4xNlLiMHoF-1">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=2;strokeColor=light-dark(#278A58, #6FD4A0);fillColor=light-dark(#3DB87A, #2E9A63);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;" vertex="1" parent="1">
+            <mxGeometry x="260" y="440" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="End" type="end" id="-lOy8ojdcF4xNlLiMHoF-2">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;" vertex="1" parent="1">
+            <mxGeometry x="620" y="440" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Increment counter" type="task" className="vulqon.integration.tasks.FailingTask" data="" id="-lOy8ojdcF4xNlLiMHoF-3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#2A55B8, #6C8EEF);fillColor=light-dark(#3B6FE0, #3560C4);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="400" y="430" width="130" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="-lOy8ojdcF4xNlLiMHoF-4">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="-lOy8ojdcF4xNlLiMHoF-1" target="-lOy8ojdcF4xNlLiMHoF-3">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="440" y="470" as="sourcePoint" />
+              <mxPoint x="340" y="540" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="-lOy8ojdcF4xNlLiMHoF-5">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="-lOy8ojdcF4xNlLiMHoF-3" target="-lOy8ojdcF4xNlLiMHoF-2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="570" y="570" as="sourcePoint" />
+              <mxPoint x="540" y="470" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="KXEyfznmlLY3YbvCp3hA" name="Test 8">
+    <mxGraphModel dx="1209" dy="518" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="Start" type="start" id="Eb5SZD7Vffzv-qNCeBck-1">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=2;strokeColor=light-dark(#278A58, #6FD4A0);fillColor=light-dark(#3DB87A, #2E9A63);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;" vertex="1" parent="1">
+            <mxGeometry x="220" y="525" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="End" type="end" id="Eb5SZD7Vffzv-qNCeBck-2">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;" vertex="1" parent="1">
+            <mxGeometry x="590" y="525" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="Eb5SZD7Vffzv-qNCeBck-4">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="Eb5SZD7Vffzv-qNCeBck-1" target="Eb5SZD7Vffzv-qNCeBck-7">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="400" y="555" as="sourcePoint" />
+              <mxPoint x="360" y="550" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="Condition" type="decision" id="Eb5SZD7Vffzv-qNCeBck-7">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.decision;strokeWidth=2;strokeColor=light-dark(#C98A0F, #F5B83D);fillColor=light-dark(#F5B83D, #D99A1E);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#1B1F24;" vertex="1" parent="1">
+            <mxGeometry x="385" y="510" width="80" height="80" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="1 = 1" isDefault="false" type="connection" id="Eb5SZD7Vffzv-qNCeBck-8">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="Eb5SZD7Vffzv-qNCeBck-7" target="Eb5SZD7Vffzv-qNCeBck-2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="410" y="570" as="sourcePoint" />
+              <mxPoint x="510" y="570" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="W81h30dDMdiaY_uEieJX" name="Test 9">
+    <mxGraphModel dx="1381" dy="629" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="Start" type="start" id="lZR_H_k4T3MVn1eoa2ed-1">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=2;strokeColor=light-dark(#278A58, #6FD4A0);fillColor=light-dark(#3DB87A, #2E9A63);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;" vertex="1" parent="1">
+            <mxGeometry x="40" y="525" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="End" type="end" id="lZR_H_k4T3MVn1eoa2ed-2">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;" vertex="1" parent="1">
+            <mxGeometry x="730" y="525" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="lZR_H_k4T3MVn1eoa2ed-3">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="lZR_H_k4T3MVn1eoa2ed-1" target="lZR_H_k4T3MVn1eoa2ed-4">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="220" y="555" as="sourcePoint" />
+              <mxPoint x="180" y="550" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="Condition" type="decision" id="lZR_H_k4T3MVn1eoa2ed-4">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.decision;strokeWidth=2;strokeColor=light-dark(#C98A0F, #F5B83D);fillColor=light-dark(#F5B83D, #D99A1E);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#1B1F24;" vertex="1" parent="1">
+            <mxGeometry x="205" y="510" width="80" height="80" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="true" type="connection" id="lZR_H_k4T3MVn1eoa2ed-5">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="lZR_H_k4T3MVn1eoa2ed-4" target="gkA0-rl_zeLhvVWBNxBr-1">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="230" y="570" as="sourcePoint" />
+              <mxPoint x="339.9999999999998" y="550" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="End" type="end" id="lZR_H_k4T3MVn1eoa2ed-6">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;" vertex="1" parent="1">
+            <mxGeometry x="730" y="390" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="counter == 1" isDefault="false" type="connection" id="lZR_H_k4T3MVn1eoa2ed-7">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lZR_H_k4T3MVn1eoa2ed-4" target="gkA0-rl_zeLhvVWBNxBr-3">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="530" y="500" as="sourcePoint" />
+              <mxPoint x="630" y="500" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="Increment counter" type="task" className="vulqon.integration.tasks.IncrementCounter" data="" id="gkA0-rl_zeLhvVWBNxBr-1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#2A55B8, #6C8EEF);fillColor=light-dark(#3B6FE0, #3560C4);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="340" y="515" width="130" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="gkA0-rl_zeLhvVWBNxBr-2">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="gkA0-rl_zeLhvVWBNxBr-1" target="lZR_H_k4T3MVn1eoa2ed-2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="500" y="530" as="sourcePoint" />
+              <mxPoint x="600" y="530" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="Increment counter" type="task" className="vulqon.integration.tasks.IncrementCounter" data="" id="gkA0-rl_zeLhvVWBNxBr-3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#2A55B8, #6C8EEF);fillColor=light-dark(#3B6FE0, #3560C4);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="340" y="380" width="130" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Increment counter" type="task" className="vulqon.integration.tasks.IncrementCounter" data="" id="gkA0-rl_zeLhvVWBNxBr-4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#2A55B8, #6C8EEF);fillColor=light-dark(#3B6FE0, #3560C4);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+            <mxGeometry x="550" y="380" width="130" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="gkA0-rl_zeLhvVWBNxBr-5">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="gkA0-rl_zeLhvVWBNxBr-3" target="gkA0-rl_zeLhvVWBNxBr-4">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="500" y="530" as="sourcePoint" />
+              <mxPoint x="600" y="530" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="gkA0-rl_zeLhvVWBNxBr-6">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="gkA0-rl_zeLhvVWBNxBr-4" target="lZR_H_k4T3MVn1eoa2ed-6">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="500" y="530" as="sourcePoint" />
+              <mxPoint x="600" y="530" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xfH-mqjq66_-QOTTbne6" name="Test 10">
+    <mxGraphModel dx="967" dy="440" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="Start" type="start" id="8aYsV-Zcksp9FjNf5dd6-1">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=2;strokeColor=light-dark(#278A58, #6FD4A0);fillColor=light-dark(#3DB87A, #2E9A63);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;" vertex="1" parent="1">
+            <mxGeometry x="140" y="200" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="End" type="end" id="8aYsV-Zcksp9FjNf5dd6-2">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;" vertex="1" parent="1">
+            <mxGeometry x="590" y="200" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Process" type="process" data="" link="data:page/id,W81h30dDMdiaY_uEieJX" id="8aYsV-Zcksp9FjNf5dd6-3">
+          <mxCell style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;rounded=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#13766E, #5CCDC4);fillColor=light-dark(#1FA89E, #188A82);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+            <mxGeometry x="320" y="190" width="130" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="8aYsV-Zcksp9FjNf5dd6-4">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="8aYsV-Zcksp9FjNf5dd6-1" target="8aYsV-Zcksp9FjNf5dd6-3">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="370" y="230" as="sourcePoint" />
+              <mxPoint x="270" y="280" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="8aYsV-Zcksp9FjNf5dd6-5">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="8aYsV-Zcksp9FjNf5dd6-3" target="8aYsV-Zcksp9FjNf5dd6-2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="400" y="350" as="sourcePoint" />
+              <mxPoint x="470" y="230" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="qM3GtsJ-vCz7OWp8MyfQ" name="Test 11">
+    <mxGraphModel dx="967" dy="440" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="Start" type="start" id="P3UsQjya1Ex2i5L5q-PN-1">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=2;strokeColor=light-dark(#278A58, #6FD4A0);fillColor=light-dark(#3DB87A, #2E9A63);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;" vertex="1" parent="1">
+            <mxGeometry x="140" y="200" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="End" type="end" id="P3UsQjya1Ex2i5L5q-PN-2">
+          <mxCell style="html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;" vertex="1" parent="1">
+            <mxGeometry x="590" y="200" width="50" height="50" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Process" type="process" data="" id="P3UsQjya1Ex2i5L5q-PN-3">
+          <mxCell style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;rounded=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#13766E, #5CCDC4);fillColor=light-dark(#1FA89E, #188A82);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+            <mxGeometry x="320" y="190" width="130" height="70" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="P3UsQjya1Ex2i5L5q-PN-4">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P3UsQjya1Ex2i5L5q-PN-1" target="P3UsQjya1Ex2i5L5q-PN-3">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="370" y="230" as="sourcePoint" />
+              <mxPoint x="270" y="280" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" condition="" isDefault="false" type="connection" id="P3UsQjya1Ex2i5L5q-PN-5">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="P3UsQjya1Ex2i5L5q-PN-3" target="P3UsQjya1Ex2i5L5q-PN-2">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <mxPoint x="400" y="350" as="sourcePoint" />
+              <mxPoint x="470" y="230" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
