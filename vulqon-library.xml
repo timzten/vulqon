@@ -1,0 +1,44 @@
+<mxlibrary>[
+  {
+    "xml": "&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=\"0\"/&gt;&lt;mxCell id=\"1\" parent=\"0\"/&gt;&lt;object label=\"\" type=\"task\" className=\"\" data=\"\" id=\"2\"&gt;&lt;mxCell parent=\"1\" style=\"rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#2A55B8, #6C8EEF);fillColor=light-dark(#3B6FE0, #3560C4);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=8;\" vertex=\"1\"&gt;&lt;mxGeometry height=\"70\" width=\"130\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 130,
+    "h": 70,
+    "aspect": "fixed",
+    "title": "Task"
+  },
+  {
+    "xml": "&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=\"0\"/&gt;&lt;mxCell id=\"1\" parent=\"0\"/&gt;&lt;object label=\"\" type=\"decision\" id=\"2\"&gt;&lt;mxCell parent=\"1\" style=\"html=1;whiteSpace=wrap;shape=mxgraph.flowchart.decision;strokeWidth=2;strokeColor=light-dark(#C98A0F, #F5B83D);fillColor=light-dark(#F5B83D, #D99A1E);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#1B1F24;\" vertex=\"1\"&gt;&lt;mxGeometry height=\"80\" width=\"80\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 80,
+    "h": 80,
+    "aspect": "fixed",
+    "title": "Decision"
+  },
+  {
+    "xml": "&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=\"0\"/&gt;&lt;mxCell id=\"1\" parent=\"0\"/&gt;&lt;object label=\"\" condition=\"\" isDefault=\"false\" type=\"connection\" id=\"2\"&gt;&lt;mxCell edge=\"1\" parent=\"1\" style=\"edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4A5568, #A3AAB5);strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=light-dark(#4A5568, #A3AAB5);defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;endSize=7;startSize=8;\"&gt;&lt;mxGeometry relative=\"1\" as=\"geometry\"&gt;&lt;mxPoint as=\"offset\"/&gt;&lt;mxPoint as=\"sourcePoint\"/&gt;&lt;mxPoint x=\"100\" as=\"targetPoint\"/&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 100,
+    "h": 1,
+    "aspect": "fixed",
+    "title": "Connection"
+  },
+  {
+    "xml": "&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=\"0\"/&gt;&lt;mxCell id=\"1\" parent=\"0\"/&gt;&lt;object label=\"\" type=\"start\" id=\"2\"&gt;&lt;mxCell parent=\"1\" style=\"html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=2;strokeColor=light-dark(#278A58, #6FD4A0);fillColor=light-dark(#3DB87A, #2E9A63);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;\" vertex=\"1\"&gt;&lt;mxGeometry height=\"50\" width=\"50\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 50,
+    "h": 50,
+    "aspect": "fixed",
+    "title": "Start"
+  },
+  {
+    "xml": "&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=\"0\"/&gt;&lt;mxCell id=\"1\" parent=\"0\"/&gt;&lt;object label=\"\" type=\"end\" id=\"2\"&gt;&lt;mxCell parent=\"1\" style=\"html=1;whiteSpace=wrap;shape=mxgraph.flowchart.start_2;strokeWidth=4;strokeColor=light-dark(#B03636, #F08A8A);fillColor=light-dark(#E25555, #C94444);fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=2;\" vertex=\"1\"&gt;&lt;mxGeometry height=\"50\" width=\"50\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 50,
+    "h": 50,
+    "aspect": "fixed",
+    "title": "End"
+  },
+  {
+    "xml": "&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=\"0\"/&gt;&lt;mxCell id=\"1\" parent=\"0\"/&gt;&lt;object label=\"\" type=\"process\" data=\"\" id=\"2\"&gt;&lt;mxCell parent=\"1\" style=\"shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;rounded=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#13766E, #5CCDC4);fillColor=light-dark(#1FA89E, #188A82);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;align=center;verticalAlign=middle;\" vertex=\"1\"&gt;&lt;mxGeometry height=\"70\" width=\"130\" as=\"geometry\"/&gt;&lt;/mxCell&gt;&lt;/object&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;",
+    "w": 130,
+    "h": 70,
+    "aspect": "fixed",
+    "title": "Process"
+  }
+  ]</mxlibrary>
