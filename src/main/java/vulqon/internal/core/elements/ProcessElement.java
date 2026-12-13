@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.experimental.SuperBuilder;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
+import vulqon.internal.core.JsonContextData;
 import vulqon.internal.core.ProcessDefinition;
 
 import java.util.Optional;
@@ -12,6 +13,7 @@ import java.util.Optional;
 @SuperBuilder
 public class ProcessElement extends BaseElement {
     private String link;
+    private String data;
 
     @Override
     public void execute(ProcessContext context, ProcessRegistry registry) {
@@ -20,6 +22,7 @@ public class ProcessElement extends BaseElement {
             throw new IllegalStateException("Process element '" + getId() + "' requires a process registry");
         }
 
+        JsonContextData.apply(data, context, "process", getId());
         registry.startProcessInstance(processId, context);
     }
 

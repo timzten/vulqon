@@ -6,11 +6,13 @@ import vulqon.api.ProcessRegistry;
 import vulqon.internal.core.ProcessDefinition;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
@@ -24,6 +26,29 @@ class ProcessElementTest {
                 .build();
         var context = new ProcessContext();
         var registry = mock(ProcessRegistry.class);
+
+        // Act
+        element.execute(context, registry);
+
+        // Assert
+        verify(registry).startProcessInstance("process-2", context);
+    }
+
+    @Test
+    void execute_shouldAddJsonDataToContextBeforeStartingLinkedProcess() {
+        // Arrange
+        var element = ProcessElement.builder()
+                .id("call-1")
+                .link("data:page,process-2")
+                .data("{\"accountId\":42,\"options\":{\"active\":true}}")
+                .build();
+        var context = new ProcessContext();
+        var registry = mock(ProcessRegistry.class);
+        doAnswer(invocation -> {
+            assertEquals(42, context.getVariable("accountId"));
+            assertEquals(Map.of("active", true), context.getVariable("options"));
+            return null;
+        }).when(registry).startProcessInstance("process-2", context);
 
         // Act
         element.execute(context, registry);

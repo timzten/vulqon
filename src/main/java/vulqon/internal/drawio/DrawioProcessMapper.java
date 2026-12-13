@@ -17,6 +17,7 @@ public class DrawioProcessMapper {
     private static final QName CONDITION_ATTRIBUTE = QName.valueOf("condition");
     private static final QName DEFAULT_ATTRIBUTE = QName.valueOf("isDefault");
     private static final QName CLASS_NAME_ATTRIBUTE = QName.valueOf("className");
+    private static final QName DATA_ATTRIBUTE = QName.valueOf("data");
 
     public ProcessDefinition toProcessDefinition(DiagramType diagram) {
         Objects.requireNonNull(diagram, "diagram must not be null");
@@ -110,6 +111,7 @@ public class DrawioProcessMapper {
                 .label(userObjectType.getLabel())
                 .type("task")
                 .className(attribute(userObjectType, CLASS_NAME_ATTRIBUTE))
+                .data(attribute(userObjectType, DATA_ATTRIBUTE))
                 .build();
     }
 
@@ -127,6 +129,7 @@ public class DrawioProcessMapper {
                 .label(userObjectType.getLabel())
                 .type("process")
                 .link(userObjectType.getLink())
+                .data(attribute(userObjectType, DATA_ATTRIBUTE))
                 .build();
     }
 

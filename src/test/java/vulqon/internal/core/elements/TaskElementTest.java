@@ -2,9 +2,11 @@ package vulqon.internal.core.elements;
 
 import org.junit.jupiter.api.Test;
 import vulqon.api.ProcessContext;
+import vulqon.api.ProcessTask;
 import vulqon.internal.core.ProcessDefinition;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -13,6 +15,56 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TaskElementTest {
+    public static class RecordingTask implements ProcessTask {
+        private static ProcessContext context;
+
+        @Override
+        public void execute(ProcessContext context) {
+            RecordingTask.context = context;
+        }
+    }
+
+    @Test
+    void execute_shouldAddJsonDataToContextBeforeRunningTask() {
+        // Arrange
+        var context = new ProcessContext();
+        context.setVariable("existing", "original");
+        var taskElement = TaskElement.builder()
+                .id("task-1")
+                .className(RecordingTask.class.getName())
+                .data("{\"name\":\"Ada\",\"settings\":{\"enabled\":true},\"existing\":\"configured\"}")
+                .build();
+
+        // Act
+        taskElement.execute(context, null);
+
+        // Assert
+        assertSame(context, RecordingTask.context);
+        assertEquals("Ada", context.getVariable("name"));
+        assertEquals(Map.of("enabled", true), context.getVariable("settings"));
+        assertEquals("configured", context.getVariable("existing"));
+    }
+
+    @Test
+    void execute_shouldFail_whenDataIsNotAJsonObject() {
+        // Arrange
+        var taskElement = TaskElement.builder()
+                .id("task-1")
+                .className(RecordingTask.class.getName())
+                .data("[1, 2]")
+                .build();
+        var context = new ProcessContext();
+
+        // Act
+        var exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> taskElement.execute(context, null));
+
+        // Assert
+        assertEquals("Data for task element 'task-1' must be a JSON object", exception.getMessage());
+        assertTrue(context.getVariables().isEmpty());
+    }
+
     @Test
     void execute_shouldFail_whenClassNameIsNull() {
         // Arrange

@@ -7,6 +7,7 @@ import vulqon.internal.core.ProcessDefinition;
 import vulqon.internal.core.elements.ConnectionElement;
 import vulqon.internal.core.elements.DecisionElement;
 import vulqon.internal.core.elements.EndElement;
+import vulqon.internal.core.elements.ProcessElement;
 import vulqon.internal.core.elements.StartElement;
 import vulqon.internal.core.elements.TaskElement;
 
@@ -84,7 +85,8 @@ class DrawioProcessMapperTest {
         var diagram = diagram("process-1", "Approval", graphWith(rootWith(
                 object("task-1", "Review request", null,
                         "type", "task",
-                        "className", "com.example.ReviewTask")
+                        "className", "com.example.ReviewTask",
+                        "data", "{\"requestId\":\"abc-123\"}")
         )));
 
         // Act
@@ -97,6 +99,25 @@ class DrawioProcessMapperTest {
         assertEquals("Review request", element.getLabel());
         assertEquals("task", element.getType());
         assertEquals("com.example.ReviewTask", element.getClassName());
+        assertEquals("{\"requestId\":\"abc-123\"}", element.getData());
+    }
+
+    @Test
+    void toProcessDefinition_shouldMapProcessData() {
+        // Arrange
+        var diagram = diagram("process-1", "Approval", graphWith(rootWith(
+                object("process-2", "Run sub-process", null,
+                        "type", "process",
+                        "data", "{\"source\":\"review\"}")
+        )));
+
+        // Act
+        ProcessDefinition definition = mapper.toProcessDefinition(diagram);
+
+        // Assert
+        assertEquals(1, definition.elements().size());
+        var element = assertInstanceOf(ProcessElement.class, definition.elements().getFirst());
+        assertEquals("{\"source\":\"review\"}", element.getData());
     }
 
     @Test
