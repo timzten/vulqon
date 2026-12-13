@@ -24,8 +24,10 @@ public class TaskElement extends BaseElement {
 
         ProcessTask task;
         try {
-            task = Class.forName(className)
-                    .asSubclass(ProcessTask.class)
+            Class<? extends ProcessTask> taskClass = registry != null
+                    ? registry.resolveTask(className).orElseGet(() -> loadTaskClass(className))
+                    : loadTaskClass(className);
+            task = taskClass
                     .getDeclaredConstructor()
                     .newInstance();
         } catch (ReflectiveOperationException | ClassCastException e) {
@@ -33,6 +35,14 @@ public class TaskElement extends BaseElement {
         }
         JsonContextData.apply(data, context, "task", getId());
         task.execute(context);
+    }
+
+    private Class<? extends ProcessTask> loadTaskClass(String name) {
+        try {
+            return Class.forName(name).asSubclass(ProcessTask.class);
+        } catch (ReflectiveOperationException | ClassCastException e) {
+            throw new IllegalStateException("Could not create task class '" + name + "'", e);
+        }
     }
 
     @Override

@@ -2,7 +2,9 @@ package vulqon.internal.core.elements;
 
 import org.junit.jupiter.api.Test;
 import vulqon.api.ProcessContext;
+import vulqon.api.ProcessRegistry;
 import vulqon.api.ProcessTask;
+import vulqon.api.Task;
 import vulqon.internal.core.ProcessDefinition;
 
 import java.util.List;
@@ -15,12 +17,30 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TaskElementTest {
+    @Task
     public static class RecordingTask implements ProcessTask {
         private static ProcessContext context;
 
         @Override
         public void execute(ProcessContext context) {
             RecordingTask.context = context;
+        }
+
+        @Test
+        void execute_shouldResolveRegisteredSimpleTaskName() {
+            // Arrange
+            var registry = ProcessRegistry.createDefault();
+            var taskElement = TaskElement.builder()
+                    .id("task-1")
+                    .className("RecordingTask")
+                    .build();
+            var context = new ProcessContext();
+
+            // Act
+            taskElement.execute(context, registry);
+
+            // Assert
+            assertSame(context, RecordingTask.context);
         }
     }
 

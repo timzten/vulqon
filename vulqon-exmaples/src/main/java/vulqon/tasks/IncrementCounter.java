@@ -3,7 +3,9 @@ package vulqon.tasks;
 import vulqon.ProcessVariables;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessTask;
+import vulqon.api.Task;
 
+@Task("IncrementCounter")
 public class IncrementCounter implements ProcessTask {
     @Override
     public void execute(ProcessContext context) {

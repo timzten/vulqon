@@ -56,7 +56,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <object label="Add counter to result" type="task" className="vulqon.tasks.UpdateResult" data="" id="49">
+        <object label="Add counter to result" type="task" className="UpdateResult" data="" id="49">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#2A55B8, #6C8EEF);fillColor=light-dark(#3B6FE0, #3560C4);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
             <mxGeometry x="543" y="434" width="130" height="70" as="geometry" />
           </mxCell>
@@ -70,7 +70,7 @@
             </mxGeometry>
           </mxCell>
         </object>
-        <object label="Increment counter" type="task" className="vulqon.tasks.IncrementCounter" data="" id="51">
+        <object label="Increment counter" type="task" className="IncrementCounter" data="" id="51">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=12;strokeWidth=2;strokeColor=light-dark(#2A55B8, #6C8EEF);fillColor=light-dark(#3B6FE0, #3560C4);fontSize=13;fontStyle=1;fontFamily=Helvetica;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
             <mxGeometry x="263" y="189" width="130" height="70" as="geometry" />
           </mxCell>

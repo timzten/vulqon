@@ -4,19 +4,23 @@ import vulqon.internal.core.ProcessDefinition;
 import vulqon.internal.core.ProcessInstance;
 import vulqon.internal.drawio.DrawioParser;
 import vulqon.internal.drawio.DrawioProcessMapper;
+import io.github.classgraph.ClassGraph;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.reflect.Modifier;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class ProcessRegistry {
     private final DrawioParser parser;
     private final DrawioProcessMapper mapper;
     private final Map<String, ProcessDefinition> processes;
+    private final Map<String, Class<? extends ProcessTask>> tasks;
 
     /**
      * Creates the default process registry implementation.
@@ -31,6 +35,45 @@ public class ProcessRegistry {
         this.parser = Objects.requireNonNull(parser, "parser must not be null");
         this.mapper = Objects.requireNonNull(mapper, "mapper must not be null");
         this.processes = new ConcurrentHashMap<>();
+        this.tasks = new ConcurrentHashMap<>();
+        scanTasks();
+    }
+
+    private void scanTasks() {
+        try (var scanResult = new ClassGraph()
+                .enableAllInfo()
+                .ignoreClassVisibility()
+                .scan()) {
+            for (Class<?> candidate : scanResult
+                    .getClassesImplementing(ProcessTask.class)
+                    .loadClasses()) {
+                if (candidate.isInterface()
+                        || Modifier.isAbstract(candidate.getModifiers())) {
+                    continue;
+                }
+
+                Class<? extends ProcessTask> taskClass = candidate.asSubclass(ProcessTask.class);
+                var annotation = candidate.getAnnotation(Task.class);
+                var name = annotation != null && !annotation.value().isBlank()
+                        ? annotation.value()
+                        : taskClass.getSimpleName();
+
+                var existing = tasks.putIfAbsent(name, taskClass);
+                if (existing != null && existing != taskClass) {
+                    throw new IllegalArgumentException(
+                            "Task name '" + name + "' is already registered for '" + existing.getName()
+                                    + "' and '" + taskClass.getName() + "'");
+                }
+            }
+        }
+    }
+
+    /**
+     * Resolves a registered short task name.
+     */
+    public Optional<Class<? extends ProcessTask>> resolveTask(String name) {
+        Objects.requireNonNull(name, "name must not be null");
+        return Optional.ofNullable(tasks.get(name));
     }
 
     /**
