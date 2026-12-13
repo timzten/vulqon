@@ -47,9 +47,18 @@ elements in the diagram.
 
 ## Use Vulqon in a process
 
-Add `vulqon-core` as a dependency to your Maven project. For a local checkout,
-build and install the modules first with `mvn install`; the example module's
-`pom.xml` shows the dependency coordinates.
+Add `vulqon-core` as a dependency to your Maven project:
+
+```xml
+<dependency>
+    <groupId>io.github.timzten</groupId>
+    <artifactId>vulqon-core</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+The artifact will be available after the first Maven Central release. For a
+local checkout, build and install the modules first with `mvn install`.
 
 Implement a task with a public no-argument constructor, for example:
 
@@ -96,3 +105,9 @@ custom shape library with ready-to-use **Start**, **End**, **Task**,
 choose **File > Open Library From > Device** and select `vulqon-library.xml` to
 add the shapes to the editor. The library elements include the Vulqon-specific
 `type` and task/connection attributes used when the diagram is loaded.
+
+## Releases
+
+Releases are published to Maven Central by pushing a `vMAJOR.MINOR.PATCH` Git
+tag. See [docs/RELEASING.md](docs/RELEASING.md) for the one-time setup and
+release procedure.
