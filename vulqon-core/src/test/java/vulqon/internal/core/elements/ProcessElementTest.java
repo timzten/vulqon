@@ -33,7 +33,7 @@ class ProcessElementTest {
         element.execute(context, registry);
 
         // Assert
-        verify(registry).startProcessInstance("process-2", context);
+        verify(registry).startProcessInstanceById("process-2", context);
     }
 
     @Test
@@ -50,13 +50,13 @@ class ProcessElementTest {
             assertEquals(42, context.getVariable("accountId"));
             assertEquals(Map.of("active", true), context.getVariable("options"));
             return null;
-        }).when(registry).startProcessInstance("process-2", context);
+        }).when(registry).startProcessInstanceById("process-2", context);
 
         // Act
         element.execute(context, registry);
 
         // Assert
-        verify(registry).startProcessInstance("process-2", context);
+        verify(registry).startProcessInstanceById("process-2", context);
     }
 
     @Test

@@ -25,9 +25,7 @@ public class TaskElement extends BaseElement {
 
         ProcessTask task;
         try {
-            Class<? extends ProcessTask> taskClass = registry != null
-                    ? registry.resolveTask(className).orElseGet(() -> loadTaskClass(className))
-                    : loadTaskClass(className);
+            Class<? extends ProcessTask> taskClass = loadTaskClass(className);
             task = taskClass
                     .getDeclaredConstructor()
                     .newInstance();

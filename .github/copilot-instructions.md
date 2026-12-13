@@ -7,7 +7,7 @@ Vulqon is a Java workflow engine that loads and executes process diagrams create
 - Java 21
 - Maven multi-module project
 - JUnit Jupiter and Mockito for testing
-- Jackson, Jakarta XML Binding (JAXB), ClassGraph, and MVEL in the core module
+- Jackson, Jakarta XML Binding (JAXB), and MVEL in the core module
 - GitHub Actions for CI; the CI workflow runs `mvn --batch-mode --no-transfer-progress verify`
 
 # Conventions

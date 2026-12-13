@@ -25,7 +25,7 @@ public class ProcessElement extends BaseElement {
         }
 
         JsonContextData.apply(data, context, "process", getId());
-        registry.startProcessInstance(processId, context);
+        registry.startProcessInstanceById(processId, context);
     }
 
     private String linkedProcessId() {

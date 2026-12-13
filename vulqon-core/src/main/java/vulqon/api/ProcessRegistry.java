@@ -1,30 +1,32 @@
 package vulqon.api;
 
-import vulqon.api.annotations.Task;
-import vulqon.api.interfaces.ProcessTask;
 import vulqon.internal.core.ProcessDefinition;
 import vulqon.internal.core.ProcessInstance;
 import vulqon.internal.drawio.DrawioParser;
 import vulqon.internal.drawio.DrawioProcessMapper;
-import io.github.classgraph.ClassGraph;
 import vulqon.api.exceptions.DrawioImportException;
 import vulqon.api.exceptions.ProcessDefinitionException;
 import vulqon.api.exceptions.ProcessExecutionException;
 
 import java.io.IOException;
-import java.lang.reflect.Modifier;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Registry for process definitions loaded from Draw.io files.
+ *
+ * <p>Use this class to load process definitions from a directory and start
+ * process instances by process name or ID. Task classes are loaded by their
+ * fully qualified names from the corresponding task elements.</p>
+ */
 public class ProcessRegistry {
     private final DrawioParser parser;
     private final DrawioProcessMapper mapper;
     private final Map<String, ProcessDefinition> processes;
-    private final Map<String, Class<? extends ProcessTask>> tasks;
 
     /**
      * Creates the default process registry implementation.
@@ -39,45 +41,6 @@ public class ProcessRegistry {
         this.parser = Objects.requireNonNull(parser, "parser must not be null");
         this.mapper = Objects.requireNonNull(mapper, "mapper must not be null");
         this.processes = new ConcurrentHashMap<>();
-        this.tasks = new ConcurrentHashMap<>();
-        scanTasks();
-    }
-
-    private void scanTasks() {
-        try (var scanResult = new ClassGraph()
-                .enableAllInfo()
-                .ignoreClassVisibility()
-                .scan()) {
-            for (Class<?> candidate : scanResult
-                    .getClassesImplementing(ProcessTask.class)
-                    .loadClasses()) {
-                if (candidate.isInterface()
-                        || Modifier.isAbstract(candidate.getModifiers())) {
-                    continue;
-                }
-
-                Class<? extends ProcessTask> taskClass = candidate.asSubclass(ProcessTask.class);
-                var annotation = candidate.getAnnotation(Task.class);
-                var name = annotation != null && !annotation.value().isBlank()
-                        ? annotation.value()
-                        : taskClass.getSimpleName();
-
-                var existing = tasks.putIfAbsent(name, taskClass);
-                if (existing != null && existing != taskClass) {
-                    throw new ProcessDefinitionException(
-                            "Task name '" + name + "' is already registered for '" + existing.getName()
-                                    + "' and '" + taskClass.getName() + "'");
-                }
-            }
-        }
-    }
-
-    /**
-     * Resolves a registered short task name.
-     */
-    public Optional<Class<? extends ProcessTask>> resolveTask(String name) {
-        Objects.requireNonNull(name, "name must not be null");
-        return Optional.ofNullable(tasks.get(name));
     }
 
     /**
@@ -122,9 +85,9 @@ public class ProcessRegistry {
      *
      * @param id the ID of the process to start
      * @throws NullPointerException if {@code id} or {@code context} is {@code null}
-     * @throws IllegalArgumentException if no process with this ID is loaded
+     * @throws ProcessExecutionException if no process with this ID is loaded
      */
-    public void startProcessInstance(String id, ProcessContext context) {
+    public void startProcessInstanceById(String id, ProcessContext context) {
         Objects.requireNonNull(id, "id must not be null");
         Objects.requireNonNull(context, "context must not be null");
 
@@ -133,6 +96,34 @@ public class ProcessRegistry {
             throw new ProcessExecutionException("No process with ID '" + id + "' is loaded");
         }
 
+        runProcessInstance(process, context);
+    }
+
+    /**
+     * Starts the process with the given name.
+     *
+     * @param name the name of the process to start
+     * @throws NullPointerException if {@code name} or {@code context} is {@code null}
+     * @throws ProcessExecutionException if no process with this name is loaded or the name is ambiguous
+     */
+    public void startProcessInstanceByName(String name, ProcessContext context) {
+        Objects.requireNonNull(name, "name must not be null");
+        Objects.requireNonNull(context, "context must not be null");
+
+        List<ProcessDefinition> matchingProcesses = processes.values().stream()
+                .filter(process -> Objects.equals(process.name(), name))
+                .toList();
+        if (matchingProcesses.isEmpty()) {
+            throw new ProcessExecutionException("No process with name '" + name + "' is loaded");
+        }
+        if (matchingProcesses.size() > 1) {
+            throw new ProcessExecutionException("Multiple processes with name '" + name + "' are loaded");
+        }
+
+        runProcessInstance(matchingProcesses.get(0), context);
+    }
+
+    private void runProcessInstance(ProcessDefinition process, ProcessContext context) {
         var processInstance = new ProcessInstance(process, context, this);
         processInstance.start();
     }

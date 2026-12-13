@@ -2,21 +2,17 @@ package vulqon.internal.core.elements;
 
 import org.junit.jupiter.api.Test;
 import vulqon.api.ProcessContext;
-import vulqon.api.ProcessRegistry;
 import vulqon.api.exceptions.TaskExecutionException;
 import vulqon.internal.core.ProcessDefinition;
 import vulqon.api.interfaces.ProcessTask;
 
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 class TaskElementTest {
     public static class SuccessfulTask implements ProcessTask {
@@ -38,18 +34,15 @@ class TaskElementTest {
     @Test
     void execute_shouldExecuteTaskWithoutFailure() {
         // Arrange
-        var registry = mock(ProcessRegistry.class);
         var context = new ProcessContext();
-        when(registry.resolveTask("SuccessfulTask"))
-                .thenReturn(Optional.of(SuccessfulTask.class));
         SuccessfulTask.receivedContext = null;
         var taskElement = TaskElement.builder()
                 .id("task-1")
-                .className("SuccessfulTask")
+                .className(SuccessfulTask.class.getName())
                 .build();
 
         // Act
-        taskElement.execute(context, registry);
+        taskElement.execute(context, null);
 
         // Assert
         assertSame(context, SuccessfulTask.receivedContext);
@@ -126,25 +119,40 @@ class TaskElementTest {
     }
 
     @Test
-    void execute_shouldWrapTaskRuntimeFailure() {
+    void execute_shouldFail_whenClassNameDoesNotIncludePackage() {
         // Arrange
-        var registry = mock(ProcessRegistry.class);
-        when(registry.resolveTask("FailingTask"))
-                .thenReturn(Optional.of(FailingTask.class));
         var taskElement = TaskElement.builder()
                 .id("task-1")
-                .className("FailingTask")
+                .className("SuccessfulTask")
+                .build();
+
+        // Act
+        var exception = assertThrows(
+                TaskExecutionException.class,
+                () -> taskElement.execute(new ProcessContext(), null));
+
+        // Assert
+        assertEquals("Could not create task class 'SuccessfulTask'", exception.getMessage());
+        assertInstanceOf(ClassNotFoundException.class, exception.getCause());
+    }
+
+    @Test
+    void execute_shouldWrapTaskRuntimeFailure() {
+        // Arrange
+        var taskElement = TaskElement.builder()
+                .id("task-1")
+                .className(FailingTask.class.getName())
                 .build();
         var context = new ProcessContext();
 
         // Act
         var exception = assertThrows(
                 TaskExecutionException.class,
-                () -> taskElement.execute(context, registry));
+                () -> taskElement.execute(context, null));
 
         // Assert
         assertEquals(
-                "Task 'FailingTask' failed while executing element 'task-1'",
+                "Task '" + FailingTask.class.getName() + "' failed while executing element 'task-1'",
                 exception.getMessage());
         assertInstanceOf(IllegalArgumentException.class, exception.getCause());
     }

@@ -15,7 +15,7 @@ public class Main {
             context.setVariable(ProcessVariables.PV_COUNTER, 1);
             context.setVariable(ProcessVariables.PV_RESULT, 0);
 
-            registry.startProcessInstance("iA6IYvzRRrlZhYkj0Fr5", context);
+            registry.startProcessInstanceByName("Problem 1", context);
 
             System.out.println("Result: " + context.getVariable(ProcessVariables.PV_RESULT));
         } catch (RuntimeException e) {

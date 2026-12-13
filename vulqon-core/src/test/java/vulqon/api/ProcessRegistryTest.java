@@ -110,10 +110,68 @@ class ProcessRegistryTest {
         registry.loadDirectory(directory);
 
         // Act
-        registry.startProcessInstance("source-process", context);
+        registry.startProcessInstanceById("source-process", context);
 
         // Assert
         verify(targetStart).execute(context, registry);
+    }
+
+    @Test
+    void startProcessInstanceByName_shouldStartProcessWithMatchingName(@TempDir Path directory)
+            throws IOException {
+        // Arrange
+        var drawioFile = Files.createFile(directory.resolve("process.drawio"));
+        var processDiagram = diagram("process-id", "Named Process");
+        var startElement = mock(StartElement.class);
+        when(parser.parse(drawioFile)).thenReturn(mxfileWith(processDiagram));
+        when(mapper.toProcessDefinition(processDiagram))
+                .thenReturn(new ProcessDefinition("process-id", "Named Process", List.of(startElement)));
+        when(startElement.getNext(any(ProcessDefinition.class), any(ProcessContext.class)))
+                .thenReturn(Optional.empty());
+        var context = new ProcessContext();
+        registry.loadDirectory(directory);
+
+        // Act
+        registry.startProcessInstanceByName("Named Process", context);
+
+        // Assert
+        verify(startElement).execute(context, registry);
+    }
+
+    @Test
+    void startProcessInstanceByName_shouldRejectUnknownName() {
+        // Arrange
+        var context = new ProcessContext();
+
+        // Act
+        var exception = assertThrows(
+                ProcessExecutionException.class,
+                () -> registry.startProcessInstanceByName("missing-process", context));
+
+        // Assert
+        assertEquals("No process with name 'missing-process' is loaded", exception.getMessage());
+    }
+
+    @Test
+    void startProcessInstanceByName_shouldRejectAmbiguousName(@TempDir Path directory) throws IOException {
+        // Arrange
+        var drawioFile = Files.createFile(directory.resolve("duplicate-names.drawio"));
+        var firstDiagram = diagram("first-id", "Duplicate");
+        var secondDiagram = diagram("second-id", "Duplicate");
+        when(parser.parse(drawioFile)).thenReturn(mxfileWith(firstDiagram, secondDiagram));
+        when(mapper.toProcessDefinition(firstDiagram))
+                .thenReturn(new ProcessDefinition("first-id", "Duplicate", List.of()));
+        when(mapper.toProcessDefinition(secondDiagram))
+                .thenReturn(new ProcessDefinition("second-id", "Duplicate", List.of()));
+        registry.loadDirectory(directory);
+
+        // Act
+        var exception = assertThrows(
+                ProcessExecutionException.class,
+                () -> registry.startProcessInstanceByName("Duplicate", new ProcessContext()));
+
+        // Assert
+        assertEquals("Multiple processes with name 'Duplicate' are loaded", exception.getMessage());
     }
 
     @Test
@@ -146,7 +204,7 @@ class ProcessRegistryTest {
         // Act
         var exception = assertThrows(
                 ProcessExecutionException.class,
-                () -> registry.startProcessInstance("missing-process", context));
+                () -> registry.startProcessInstanceById("missing-process", context));
 
         // Assert
         assertEquals(
