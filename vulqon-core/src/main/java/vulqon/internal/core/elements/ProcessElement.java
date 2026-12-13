@@ -4,6 +4,8 @@ import lombok.Getter;
 import lombok.experimental.SuperBuilder;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
+import vulqon.api.exceptions.ProcessDefinitionException;
+import vulqon.api.exceptions.ProcessExecutionException;
 import vulqon.internal.core.JsonContextData;
 import vulqon.internal.core.ProcessDefinition;
 
@@ -19,7 +21,7 @@ public class ProcessElement extends BaseElement {
     public void execute(ProcessContext context, ProcessRegistry registry) {
         var processId = linkedProcessId();
         if (registry == null) {
-            throw new IllegalStateException("Process element '" + getId() + "' requires a process registry");
+            throw new ProcessExecutionException("Process element '" + getId() + "' requires a process registry");
         }
 
         JsonContextData.apply(data, context, "process", getId());
@@ -28,12 +30,12 @@ public class ProcessElement extends BaseElement {
 
     private String linkedProcessId() {
         if (link == null) {
-            throw new IllegalArgumentException("Process element '" + getId() + "' has no link configured");
+            throw new ProcessDefinitionException("Process element '" + getId() + "' has no link configured");
         }
 
         var separatorIndex = link.indexOf(',');
         if (separatorIndex < 0 || separatorIndex == link.length() - 1) {
-            throw new IllegalArgumentException(
+            throw new ProcessDefinitionException(
                     "Process element '" + getId() + "' has an invalid link: " + link);
         }
 

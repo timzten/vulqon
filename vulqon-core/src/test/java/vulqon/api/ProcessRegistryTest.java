@@ -8,6 +8,8 @@ import vulqon.internal.core.elements.ProcessElement;
 import vulqon.internal.core.elements.StartElement;
 import vulqon.internal.drawio.DrawioParser;
 import vulqon.internal.drawio.DrawioProcessMapper;
+import vulqon.api.exceptions.ProcessDefinitionException;
+import vulqon.api.exceptions.ProcessExecutionException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -63,7 +65,7 @@ class ProcessRegistryTest {
 
         // Act
         // Assert
-        assertThrows(IllegalArgumentException.class, () -> registry.loadDirectory(file));
+        assertThrows(ProcessDefinitionException.class, () -> registry.loadDirectory(file));
     }
 
     @Test
@@ -112,5 +114,43 @@ class ProcessRegistryTest {
 
         // Assert
         verify(targetStart).execute(context, registry);
+    }
+
+    @Test
+    void loadDirectory_shouldRejectDuplicateProcessId(@TempDir Path directory) throws IOException {
+        // Arrange
+        var drawioFile = Files.createFile(directory.resolve("duplicate.drawio"));
+        var firstDiagram = diagram("duplicate-id", "First");
+        var secondDiagram = diagram("duplicate-id", "Second");
+        when(parser.parse(drawioFile)).thenReturn(mxfileWith(firstDiagram, secondDiagram));
+        when(mapper.toProcessDefinition(firstDiagram))
+                .thenReturn(new ProcessDefinition("duplicate-id", "First", List.of()));
+        when(mapper.toProcessDefinition(secondDiagram))
+                .thenReturn(new ProcessDefinition("duplicate-id", "Second", List.of()));
+
+        // Act
+        var exception = assertThrows(
+                ProcessDefinitionException.class,
+                () -> registry.loadDirectory(directory));
+
+        // Assert
+        assertTrue(exception.getMessage().contains("duplicate-id"));
+        assertTrue(exception.getMessage().contains(drawioFile.toString()));
+    }
+
+    @Test
+    void startProcessInstance_shouldRejectUnknownProcessId() {
+        // Arrange
+        var context = new ProcessContext();
+
+        // Act
+        var exception = assertThrows(
+                ProcessExecutionException.class,
+                () -> registry.startProcessInstance("missing-process", context));
+
+        // Assert
+        assertEquals(
+                "No process with ID 'missing-process' is loaded",
+                exception.getMessage());
     }
 }

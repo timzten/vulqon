@@ -5,6 +5,7 @@ import lombok.experimental.SuperBuilder;
 import org.mvel2.MVEL;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
+import vulqon.api.exceptions.DecisionExecutionException;
 import vulqon.internal.core.ProcessDefinition;
 
 import java.util.List;
@@ -35,10 +36,20 @@ public class DecisionElement extends BaseElement {
     }
 
     private boolean evaluateCondition(ConnectionElement connection, ProcessContext context) {
-        Object result = MVEL.eval(connection.getCondition(), context.getVariables());
+        Object result;
+        try {
+            result = MVEL.eval(connection.getCondition(), context.getVariables());
+        } catch (RuntimeException e) {
+            throw new DecisionExecutionException(
+                    "Decision element '" + getId() + "' could not evaluate condition '"
+                            + connection.getCondition() + "'", e);
+        }
         if (!(result instanceof Boolean)) {
-            throw new IllegalArgumentException(
-                    "Decision condition must evaluate to a boolean: " + connection.getCondition());
+            throw new DecisionExecutionException(
+                    "Decision element '" + getId() + "' condition '"
+                            + connection.getCondition() + "' evaluated to "
+                            + (result == null ? "null" : result.getClass().getSimpleName())
+                            + " instead of a boolean");
         }
         return (Boolean) result;
     }

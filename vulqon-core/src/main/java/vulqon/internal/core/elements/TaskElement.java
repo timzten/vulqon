@@ -4,7 +4,8 @@ import lombok.Getter;
 import lombok.experimental.SuperBuilder;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
-import vulqon.api.ProcessTask;
+import vulqon.api.interfaces.ProcessTask;
+import vulqon.api.exceptions.TaskExecutionException;
 import vulqon.internal.core.JsonContextData;
 import vulqon.internal.core.ProcessDefinition;
 
@@ -19,7 +20,7 @@ public class TaskElement extends BaseElement {
     @Override
     public void execute(ProcessContext context, ProcessRegistry registry) {
         if (className == null || className.isBlank()) {
-            throw new IllegalStateException("Task element '" + getId() + "' has no class name configured");
+            throw new TaskExecutionException("Task element '" + getId() + "' has no class name configured");
         }
 
         ProcessTask task;
@@ -31,17 +32,23 @@ public class TaskElement extends BaseElement {
                     .getDeclaredConstructor()
                     .newInstance();
         } catch (ReflectiveOperationException | ClassCastException e) {
-            throw new IllegalStateException("Could not create task class '" + className + "'", e);
+            throw new TaskExecutionException(
+                    "Could not create task '" + className + "' for element '" + getId() + "'", e);
         }
         JsonContextData.apply(data, context, "task", getId());
-        task.execute(context);
+        try {
+            task.execute(context);
+        } catch (RuntimeException e) {
+            throw new TaskExecutionException(
+                    "Task '" + className + "' failed while executing element '" + getId() + "'", e);
+        }
     }
 
     private Class<? extends ProcessTask> loadTaskClass(String name) {
         try {
             return Class.forName(name).asSubclass(ProcessTask.class);
         } catch (ReflectiveOperationException | ClassCastException e) {
-            throw new IllegalStateException("Could not create task class '" + name + "'", e);
+            throw new TaskExecutionException("Could not create task class '" + name + "'", e);
         }
     }
 

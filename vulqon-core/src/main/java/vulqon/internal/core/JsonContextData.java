@@ -4,6 +4,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 import vulqon.api.ProcessContext;
+import vulqon.api.exceptions.ProcessDefinitionException;
 
 import java.util.Map;
 
@@ -32,10 +33,10 @@ public final class JsonContextData {
         variables.forEach(context::setVariable);
     }
 
-    private static IllegalArgumentException invalidData(String elementType, String elementId, Exception cause) {
+    private static ProcessDefinitionException invalidData(String elementType, String elementId, Exception cause) {
         var message = "Data for " + elementType + " element '" + elementId + "' must be a JSON object";
         return cause == null
-                ? new IllegalArgumentException(message)
-                : new IllegalArgumentException(message, cause);
+                ? new ProcessDefinitionException(message)
+                : new ProcessDefinitionException(message, cause);
     }
 }

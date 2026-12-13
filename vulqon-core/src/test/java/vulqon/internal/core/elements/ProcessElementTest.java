@@ -3,6 +3,8 @@ package vulqon.internal.core.elements;
 import org.junit.jupiter.api.Test;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
+import vulqon.api.exceptions.ProcessDefinitionException;
+import vulqon.api.exceptions.ProcessExecutionException;
 import vulqon.internal.core.ProcessDefinition;
 
 import java.util.List;
@@ -66,7 +68,7 @@ class ProcessElementTest {
 
         // Act
         var exception = assertThrows(
-                IllegalArgumentException.class,
+                ProcessDefinitionException.class,
                 () -> element.execute(new ProcessContext(), mock(ProcessRegistry.class)));
 
         // Assert
@@ -83,7 +85,7 @@ class ProcessElementTest {
 
         // Act
         var exception = assertThrows(
-                IllegalArgumentException.class,
+                ProcessDefinitionException.class,
                 () -> element.execute(new ProcessContext(), mock(ProcessRegistry.class)));
 
         // Assert
@@ -100,7 +102,7 @@ class ProcessElementTest {
 
         // Act
         var exception = assertThrows(
-                IllegalArgumentException.class,
+                ProcessDefinitionException.class,
                 () -> element.execute(new ProcessContext(), mock(ProcessRegistry.class)));
 
         // Assert
@@ -117,7 +119,7 @@ class ProcessElementTest {
 
         // Act
         var exception = assertThrows(
-                IllegalStateException.class,
+                ProcessExecutionException.class,
                 () -> element.execute(new ProcessContext(), null));
 
         // Assert

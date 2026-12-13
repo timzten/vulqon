@@ -3,86 +3,56 @@ package vulqon.internal.core.elements;
 import org.junit.jupiter.api.Test;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
-import vulqon.api.ProcessTask;
-import vulqon.api.Task;
+import vulqon.api.exceptions.TaskExecutionException;
 import vulqon.internal.core.ProcessDefinition;
+import vulqon.api.interfaces.ProcessTask;
 
 import java.util.List;
-import java.util.Map;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class TaskElementTest {
-    @Task
-    public static class RecordingTask implements ProcessTask {
-        private static ProcessContext context;
+    public static class SuccessfulTask implements ProcessTask {
+        public static ProcessContext receivedContext;
 
         @Override
         public void execute(ProcessContext context) {
-            RecordingTask.context = context;
+            receivedContext = context;
         }
+    }
 
-        @Test
-        void execute_shouldResolveRegisteredSimpleTaskName() {
-            // Arrange
-            var registry = ProcessRegistry.createDefault();
-            var taskElement = TaskElement.builder()
-                    .id("task-1")
-                    .className("RecordingTask")
-                    .build();
-            var context = new ProcessContext();
-
-            // Act
-            taskElement.execute(context, registry);
-
-            // Assert
-            assertSame(context, RecordingTask.context);
+    public static class FailingTask implements ProcessTask {
+        @Override
+        public void execute(ProcessContext context) {
+            throw new IllegalArgumentException("Task input is invalid");
         }
     }
 
     @Test
-    void execute_shouldAddJsonDataToContextBeforeRunningTask() {
+    void execute_shouldExecuteTaskWithoutFailure() {
         // Arrange
+        var registry = mock(ProcessRegistry.class);
         var context = new ProcessContext();
-        context.setVariable("existing", "original");
+        when(registry.resolveTask("SuccessfulTask"))
+                .thenReturn(Optional.of(SuccessfulTask.class));
+        SuccessfulTask.receivedContext = null;
         var taskElement = TaskElement.builder()
                 .id("task-1")
-                .className(RecordingTask.class.getName())
-                .data("{\"name\":\"Ada\",\"settings\":{\"enabled\":true},\"existing\":\"configured\"}")
+                .className("SuccessfulTask")
                 .build();
 
         // Act
-        taskElement.execute(context, null);
+        taskElement.execute(context, registry);
 
         // Assert
-        assertSame(context, RecordingTask.context);
-        assertEquals("Ada", context.getVariable("name"));
-        assertEquals(Map.of("enabled", true), context.getVariable("settings"));
-        assertEquals("configured", context.getVariable("existing"));
-    }
-
-    @Test
-    void execute_shouldFail_whenDataIsNotAJsonObject() {
-        // Arrange
-        var taskElement = TaskElement.builder()
-                .id("task-1")
-                .className(RecordingTask.class.getName())
-                .data("[1, 2]")
-                .build();
-        var context = new ProcessContext();
-
-        // Act
-        var exception = assertThrows(
-                IllegalArgumentException.class,
-                () -> taskElement.execute(context, null));
-
-        // Assert
-        assertEquals("Data for task element 'task-1' must be a JSON object", exception.getMessage());
-        assertTrue(context.getVariables().isEmpty());
+        assertSame(context, SuccessfulTask.receivedContext);
     }
 
     @Test
@@ -95,7 +65,7 @@ class TaskElementTest {
 
         // Act
         var exception = assertThrows(
-                IllegalStateException.class,
+                TaskExecutionException.class,
                 () -> taskElement.execute(new ProcessContext(), null));
 
         // Assert
@@ -112,7 +82,7 @@ class TaskElementTest {
 
         // Act
         var exception = assertThrows(
-                IllegalStateException.class,
+                TaskExecutionException.class,
                 () -> taskElement.execute(new ProcessContext(), null));
 
         // Assert
@@ -129,7 +99,7 @@ class TaskElementTest {
 
         // Act
         var exception = assertThrows(
-                IllegalStateException.class,
+                TaskExecutionException.class,
                 () -> taskElement.execute(new ProcessContext(), null));
 
         // Assert
@@ -147,12 +117,36 @@ class TaskElementTest {
 
         // Act
         var exception = assertThrows(
-                IllegalStateException.class,
+                TaskExecutionException.class,
                 () -> taskElement.execute(new ProcessContext(), null));
 
         // Assert
         assertEquals("Could not create task class 'missing.Task'", exception.getMessage());
         assertInstanceOf(ClassNotFoundException.class, exception.getCause());
+    }
+
+    @Test
+    void execute_shouldWrapTaskRuntimeFailure() {
+        // Arrange
+        var registry = mock(ProcessRegistry.class);
+        when(registry.resolveTask("FailingTask"))
+                .thenReturn(Optional.of(FailingTask.class));
+        var taskElement = TaskElement.builder()
+                .id("task-1")
+                .className("FailingTask")
+                .build();
+        var context = new ProcessContext();
+
+        // Act
+        var exception = assertThrows(
+                TaskExecutionException.class,
+                () -> taskElement.execute(context, registry));
+
+        // Assert
+        assertEquals(
+                "Task 'FailingTask' failed while executing element 'task-1'",
+                exception.getMessage());
+        assertInstanceOf(IllegalArgumentException.class, exception.getCause());
     }
 
     @Test

@@ -2,8 +2,8 @@ package vulqon.tasks;
 
 import vulqon.ProcessVariables;
 import vulqon.api.ProcessContext;
-import vulqon.api.ProcessTask;
-import vulqon.api.Task;
+import vulqon.api.interfaces.ProcessTask;
+import vulqon.api.annotations.Task;
 
 @Task("UpdateResult")
 public class UpdateResult implements ProcessTask {

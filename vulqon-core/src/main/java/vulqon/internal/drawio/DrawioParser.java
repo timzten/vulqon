@@ -4,6 +4,7 @@ import io.github.timzten.vulqon.drawio.generated.MxfileType;
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBElement;
 import jakarta.xml.bind.JAXBException;
+import vulqon.api.exceptions.DrawioImportException;
 
 import java.nio.file.Path;
 import java.util.Objects;
@@ -15,7 +16,7 @@ public class DrawioParser {
         try {
             this.context = JAXBContext.newInstance(MxfileType.class);
         } catch (JAXBException e) {
-            throw new IllegalStateException("Could not initialize JAXB context", e);
+            throw new DrawioImportException("Could not initialize Draw.io XML support", e);
         }
     }
 
@@ -31,9 +32,9 @@ public class DrawioParser {
                 return mxfile;
             }
 
-            throw new IllegalArgumentException("XML file does not contain an mxfile root element: " + file);
+            throw new DrawioImportException("Draw.io file '" + file + "' does not contain an mxfile root element");
         } catch (JAXBException e) {
-            throw new IllegalArgumentException("Could not parse XML file: " + file, e);
+            throw new DrawioImportException("Could not parse Draw.io file '" + file + "'", e);
         }
     }
 }

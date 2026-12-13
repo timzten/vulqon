@@ -68,8 +68,8 @@ Implement a task with a public no-argument constructor, for example:
 
 ```java
 import vulqon.api.ProcessContext;
-import vulqon.api.ProcessTask;
-import vulqon.api.Task;
+import vulqon.api.interfaces.ProcessTask;
+import vulqon.api.annotations.Task;
 
 @Task("Greet")
 public class Greet implements ProcessTask {

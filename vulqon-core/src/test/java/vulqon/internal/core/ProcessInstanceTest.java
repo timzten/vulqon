@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
+import vulqon.api.exceptions.ProcessExecutionException;
+import vulqon.api.exceptions.TaskExecutionException;
 import vulqon.internal.core.elements.StartElement;
 import vulqon.internal.core.elements.TaskElement;
 
@@ -17,6 +19,10 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.doThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ProcessInstanceTest {
     @Test
@@ -80,5 +86,50 @@ class ProcessInstanceTest {
 
         // Assert
         verify(start).execute(any(ProcessContext.class), eq(registry));
+    }
+
+    @Test
+    void start_shouldWrapVulqonFailureWithProcessAndElementContext() {
+        // Arrange
+        var start = mock(StartElement.class);
+        var context = new ProcessContext();
+        var registry = mock(ProcessRegistry.class);
+        when(start.getId()).thenReturn("task-1");
+        when(start.getType()).thenReturn("task");
+        doThrow(new TaskExecutionException("Task failed"))
+                .when(start).execute(context, registry);
+        var process = new ProcessDefinition(
+                "process-1", "Test", List.of(start));
+        var instance = new ProcessInstance(process, context, registry);
+
+        // Act
+        var exception = assertThrows(ProcessExecutionException.class, instance::start);
+
+        // Assert
+        assertEquals(
+                "Process 'process-1' failed at element 'task-1' (task)",
+                exception.getMessage());
+        assertInstanceOf(TaskExecutionException.class, exception.getCause());
+    }
+
+    @Test
+    void start_shouldWrapUnexpectedRuntimeFailure() {
+        // Arrange
+        var start = mock(StartElement.class);
+        var context = new ProcessContext();
+        var registry = mock(ProcessRegistry.class);
+        when(start.getId()).thenReturn("task-1");
+        when(start.getType()).thenReturn("task");
+        doThrow(new IllegalStateException("Unexpected failure"))
+                .when(start).execute(context, registry);
+        var process = new ProcessDefinition(
+                "process-1", "Test", List.of(start));
+        var instance = new ProcessInstance(process, context, registry);
+
+        // Act
+        var exception = assertThrows(ProcessExecutionException.class, instance::start);
+
+        // Assert
+        assertInstanceOf(IllegalStateException.class, exception.getCause());
     }
 }

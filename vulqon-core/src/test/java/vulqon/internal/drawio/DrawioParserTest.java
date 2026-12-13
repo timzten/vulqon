@@ -3,6 +3,7 @@ package vulqon.internal.drawio;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import vulqon.api.exceptions.DrawioImportException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -10,6 +11,7 @@ import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DrawioParserTest {
     private static DrawioParser parser;
@@ -53,6 +55,8 @@ class DrawioParserTest {
 
         // Act
         // Assert
-        assertThrows(IllegalArgumentException.class, () -> parser.parse(file));
+        var exception = assertThrows(DrawioImportException.class, () -> parser.parse(file));
+        assertTrue(exception.getMessage().contains("Draw.io"));
+        assertTrue(exception.getMessage().contains("invalid.drawio"));
     }
 }

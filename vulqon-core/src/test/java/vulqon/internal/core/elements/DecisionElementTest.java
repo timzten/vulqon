@@ -1,7 +1,7 @@
 package vulqon.internal.core.elements;
 
 import org.junit.jupiter.api.Test;
-import org.mvel2.CompileException;
+import vulqon.api.exceptions.DecisionExecutionException;
 import vulqon.api.ProcessContext;
 import vulqon.internal.core.ProcessDefinition;
 
@@ -111,7 +111,7 @@ class DecisionElementTest {
                         .source("decision").target("conditional").condition("number ==").build()));
 
         // Act & Assert
-        assertThrows(CompileException.class, () -> decision.getNext(process, new ProcessContext()));
+        assertThrows(DecisionExecutionException.class, () -> decision.getNext(process, new ProcessContext()));
     }
 
     @Test
@@ -157,7 +157,10 @@ class DecisionElementTest {
         context.setVariable("number", 2);
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () -> decision.getNext(process, context));
+        var exception = assertThrows(
+                DecisionExecutionException.class,
+                () -> decision.getNext(process, context));
+        assertTrue(exception.getMessage().contains("instead of a boolean"));
     }
 
     @Test

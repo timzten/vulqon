@@ -1,4 +1,6 @@
-package vulqon.api;
+package vulqon.api.annotations;
+
+import vulqon.api.interfaces.ProcessTask;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

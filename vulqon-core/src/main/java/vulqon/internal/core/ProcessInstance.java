@@ -2,6 +2,8 @@ package vulqon.internal.core;
 
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
+import vulqon.api.exceptions.ProcessExecutionException;
+import vulqon.api.interfaces.VulqonException;
 import vulqon.internal.core.elements.BaseElement;
 
 public class ProcessInstance {
@@ -21,8 +23,21 @@ public class ProcessInstance {
 
         while (next.isPresent()) {
             var element = next.get();
-            element.execute(context, registry);
-            next = element.getNext(process, context);
+            try {
+                element.execute(context, registry);
+                next = element.getNext(process, context);
+            } catch (ProcessExecutionException e) {
+                throw e;
+            } catch (RuntimeException e) {
+                if (e instanceof VulqonException) {
+                    throw new ProcessExecutionException(
+                            "Process '" + process.id() + "' failed at element '" + element.getId()
+                                    + "' (" + element.getType() + ")", e);
+                }
+                throw new ProcessExecutionException(
+                        "Process '" + process.id() + "' failed at element '" + element.getId()
+                                + "' (" + element.getType() + ")", e);
+            }
         }
     }
 }

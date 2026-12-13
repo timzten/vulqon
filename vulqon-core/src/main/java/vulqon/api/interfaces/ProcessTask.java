@@ -1,4 +1,6 @@
-package vulqon.api;
+package vulqon.api.interfaces;
+
+import vulqon.api.ProcessContext;
 
 /**
  * Represents a single executable task in a process.

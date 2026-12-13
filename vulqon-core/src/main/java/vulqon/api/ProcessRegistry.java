@@ -1,13 +1,17 @@
 package vulqon.api;
 
+import vulqon.api.annotations.Task;
+import vulqon.api.interfaces.ProcessTask;
 import vulqon.internal.core.ProcessDefinition;
 import vulqon.internal.core.ProcessInstance;
 import vulqon.internal.drawio.DrawioParser;
 import vulqon.internal.drawio.DrawioProcessMapper;
 import io.github.classgraph.ClassGraph;
+import vulqon.api.exceptions.DrawioImportException;
+import vulqon.api.exceptions.ProcessDefinitionException;
+import vulqon.api.exceptions.ProcessExecutionException;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.lang.reflect.Modifier;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -60,7 +64,7 @@ public class ProcessRegistry {
 
                 var existing = tasks.putIfAbsent(name, taskClass);
                 if (existing != null && existing != taskClass) {
-                    throw new IllegalArgumentException(
+                    throw new ProcessDefinitionException(
                             "Task name '" + name + "' is already registered for '" + existing.getName()
                                     + "' and '" + taskClass.getName() + "'");
                 }
@@ -90,7 +94,7 @@ public class ProcessRegistry {
         Objects.requireNonNull(directory, "directory must not be null");
 
         if (!Files.isDirectory(directory)) {
-            throw new IllegalArgumentException("Given path is not a directory: " + directory);
+            throw new ProcessDefinitionException("Given path is not a directory: " + directory);
         }
 
         try (var files = Files.newDirectoryStream(directory, "*.drawio")) {
@@ -99,11 +103,17 @@ public class ProcessRegistry {
 
                 for (var diagram : result.getDiagram()) {
                     var definition = this.mapper.toProcessDefinition(diagram);
-                    processes.put(definition.id(), definition);
+                    var existing = processes.putIfAbsent(definition.id(), definition);
+                    if (existing != null) {
+                        throw new ProcessDefinitionException(
+                                "Process ID '" + definition.id() + "' is duplicated in Draw.io file '"
+                                        + file + "'");
+                    }
                 }
             }
         } catch (IOException e) {
-            throw new UncheckedIOException("Could not read Draw.io files from " + directory, e);
+            throw new DrawioImportException(
+                    "Could not read Draw.io files from directory '" + directory + "'", e);
         }
     }
 
@@ -120,7 +130,7 @@ public class ProcessRegistry {
 
         var process = this.processes.get(id);
         if (process == null) {
-            throw new IllegalArgumentException("No process with ID '" + id + "' is loaded");
+            throw new ProcessExecutionException("No process with ID '" + id + "' is loaded");
         }
 
         var processInstance = new ProcessInstance(process, context, this);
