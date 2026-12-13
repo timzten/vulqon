@@ -4,7 +4,8 @@ Vulqon uses Semantic Versioning. Development builds use `-SNAPSHOT`; a release
 is created by pushing a `vMAJOR.MINOR.PATCH` tag. The release workflow derives
 the Maven version from the tag, runs the full Maven `deploy` lifecycle (including
 tests and artifact signing), and publishes the parent POM and `vulqon-core` to
-Maven Central. The example module is deliberately excluded.
+Maven Central. The release reactor is explicitly limited to `vulqon-core` and
+its required upstream projects, so the example module is never deployed.
 
 ## One-time setup
 

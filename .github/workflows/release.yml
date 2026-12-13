@@ -66,4 +66,4 @@ jobs:
       - name: Test, sign, and publish
         env:
           MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
-        run: mvn --batch-mode --no-transfer-progress --activate-profiles release deploy
+        run: mvn --batch-mode --no-transfer-progress --activate-profiles release -pl :vulqon-core -am deploy
