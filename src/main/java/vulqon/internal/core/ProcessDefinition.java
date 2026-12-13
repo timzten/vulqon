@@ -25,6 +25,16 @@ public record ProcessDefinition(
                 .findFirst();
     }
 
+    public List<ConnectionElement> getConnectionsBySourceId(String sourceId) {
+        return elementsOfType(ConnectionElement.class)
+                .filter(connection -> Objects.equals(connection.getSource(), sourceId))
+                .toList();
+    }
+
+    public Optional<BaseElement> getElementById(String id) {
+        return findElementsById(id).findFirst();
+    }
+
     private Stream<String> findTargetIdsBySourceId(String sourceId) {
         return elementsOfType(ConnectionElement.class)
                 .filter(connection -> Objects.equals(connection.getSource(), sourceId))

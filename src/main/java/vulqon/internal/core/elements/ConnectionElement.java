@@ -20,6 +20,6 @@ public class ConnectionElement extends BaseElement {
 
     @Override
     public Optional<BaseElement> getNext(ProcessDefinition process, ProcessContext context) {
-        return null;
+        return Optional.empty();
     }
 }

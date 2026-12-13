@@ -1,5 +1,6 @@
 package vulqon.api;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -46,5 +47,14 @@ public class ProcessContext {
      */
     public Object getVariable(String key) {
         return this.context.get(key);
+    }
+
+    /**
+     * Returns an unmodifiable view of the process variables.
+     *
+     * @return the variables stored in this context
+     */
+    public Map<String, Object> getVariables() {
+        return Collections.unmodifiableMap(this.context);
     }
 }
