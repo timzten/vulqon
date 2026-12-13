@@ -68,14 +68,19 @@ public class ProcessRegistry {
      * Starts the process with the given ID.
      *
      * @param id the ID of the process to start
-     * @throws NullPointerException if {@code id} is {@code null}
+     * @throws NullPointerException if {@code id} or {@code context} is {@code null}
      * @throws IllegalArgumentException if no process with this ID is loaded
      */
     public void startProcessInstance(String id, ProcessContext context) {
         Objects.requireNonNull(id, "id must not be null");
+        Objects.requireNonNull(context, "context must not be null");
 
         var process = this.processes.get(id);
-        var processInstance = new ProcessInstance(process, context);
+        if (process == null) {
+            throw new IllegalArgumentException("No process with ID '" + id + "' is loaded");
+        }
+
+        var processInstance = new ProcessInstance(process, context, this);
         processInstance.start();
     }
 }

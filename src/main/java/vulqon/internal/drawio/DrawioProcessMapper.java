@@ -66,6 +66,7 @@ public class DrawioProcessMapper {
             case "task" -> toTaskElement(userObject);
             case "decision" -> toDecisionElement(userObject);
             case "connection" -> toConnectionElement(userObject);
+            case "process" -> toProcessElement(userObject);
             default -> null;
         });
     }
@@ -117,6 +118,15 @@ public class DrawioProcessMapper {
                 .id(userObjectType.getId())
                 .label(userObjectType.getLabel())
                 .type("decision")
+                .build();
+    }
+
+    private ProcessElement toProcessElement(UserObjectType userObjectType) {
+        return ProcessElement.builder()
+                .id(userObjectType.getId())
+                .label(userObjectType.getLabel())
+                .type("process")
+                .link(userObjectType.getLink())
                 .build();
     }
 

@@ -1,0 +1,44 @@
+package vulqon.internal.core.elements;
+
+import lombok.Getter;
+import lombok.experimental.SuperBuilder;
+import vulqon.api.ProcessContext;
+import vulqon.api.ProcessRegistry;
+import vulqon.internal.core.ProcessDefinition;
+
+import java.util.Optional;
+
+@Getter
+@SuperBuilder
+public class ProcessElement extends BaseElement {
+    private String link;
+
+    @Override
+    public void execute(ProcessContext context, ProcessRegistry registry) {
+        var processId = linkedProcessId();
+        if (registry == null) {
+            throw new IllegalStateException("Process element '" + getId() + "' requires a process registry");
+        }
+
+        registry.startProcessInstance(processId, context);
+    }
+
+    private String linkedProcessId() {
+        if (link == null) {
+            throw new IllegalArgumentException("Process element '" + getId() + "' has no link configured");
+        }
+
+        var separatorIndex = link.indexOf(',');
+        if (separatorIndex < 0 || separatorIndex == link.length() - 1) {
+            throw new IllegalArgumentException(
+                    "Process element '" + getId() + "' has an invalid link: " + link);
+        }
+
+        return link.substring(separatorIndex + 1);
+    }
+
+    @Override
+    public Optional<BaseElement> getNext(ProcessDefinition process, ProcessContext context) {
+        return process.getNextElementBySourceId(getId());
+    }
+}

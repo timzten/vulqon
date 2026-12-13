@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import vulqon.internal.core.ProcessDefinition;
+import vulqon.internal.core.elements.ProcessElement;
+import vulqon.internal.core.elements.StartElement;
 import vulqon.internal.drawio.DrawioParser;
 import vulqon.internal.drawio.DrawioProcessMapper;
 
@@ -11,6 +13,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -75,5 +78,39 @@ class ProcessRegistryTest {
         // Act
         // Assert
         assertThrows(IllegalArgumentException.class, () -> registry.loadDirectory(directory));
+    }
+
+    @Test
+    void startProcessInstance_shouldExecuteLinkedProcess_whenProcessElementIsReached(@TempDir Path directory)
+            throws IOException {
+        // Arrange
+        var drawioFile = Files.createFile(directory.resolve("processes.drawio"));
+        var sourceDiagram = diagram("source-process", "Source");
+        var targetDiagram = diagram("-cJNidSGVdsFJDWswdg3", "Target");
+        when(parser.parse(drawioFile)).thenReturn(mxfileWith(sourceDiagram, targetDiagram));
+
+        var sourceStart = mock(StartElement.class);
+        var processElement = ProcessElement.builder()
+                .id("call-target")
+                .link("data:page/id,-cJNidSGVdsFJDWswdg3")
+                .build();
+        var targetStart = mock(StartElement.class);
+        var sourceProcess = new ProcessDefinition("source-process", "Source", List.of(sourceStart, processElement));
+        var targetProcess = new ProcessDefinition(
+                "-cJNidSGVdsFJDWswdg3", "Target", List.of(targetStart));
+        when(mapper.toProcessDefinition(sourceDiagram)).thenReturn(sourceProcess);
+        when(mapper.toProcessDefinition(targetDiagram)).thenReturn(targetProcess);
+        when(sourceStart.getNext(any(ProcessDefinition.class), any(ProcessContext.class)))
+                .thenReturn(Optional.of(processElement));
+        when(targetStart.getNext(any(ProcessDefinition.class), any(ProcessContext.class)))
+                .thenReturn(Optional.empty());
+        var context = new ProcessContext();
+        registry.loadDirectory(directory);
+
+        // Act
+        registry.startProcessInstance("source-process", context);
+
+        // Assert
+        verify(targetStart).execute(context, registry);
     }
 }

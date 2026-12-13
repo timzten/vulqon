@@ -24,7 +24,7 @@ class TaskElementTest {
         // Act
         var exception = assertThrows(
                 IllegalStateException.class,
-                () -> taskElement.execute(new ProcessContext()));
+                () -> taskElement.execute(new ProcessContext(), null));
 
         // Assert
         assertEquals("Task element 'task-1' has no class name configured", exception.getMessage());
@@ -41,7 +41,7 @@ class TaskElementTest {
         // Act
         var exception = assertThrows(
                 IllegalStateException.class,
-                () -> taskElement.execute(new ProcessContext()));
+                () -> taskElement.execute(new ProcessContext(), null));
 
         // Assert
         assertEquals("Task element 'task-1' has no class name configured", exception.getMessage());
@@ -58,7 +58,7 @@ class TaskElementTest {
         // Act
         var exception = assertThrows(
                 IllegalStateException.class,
-                () -> taskElement.execute(new ProcessContext()));
+                () -> taskElement.execute(new ProcessContext(), null));
 
         // Assert
         assertEquals("Could not create task class '" + String.class.getName() + "'", exception.getMessage());
@@ -76,7 +76,7 @@ class TaskElementTest {
         // Act
         var exception = assertThrows(
                 IllegalStateException.class,
-                () -> taskElement.execute(new ProcessContext()));
+                () -> taskElement.execute(new ProcessContext(), null));
 
         // Assert
         assertEquals("Could not create task class 'missing.Task'", exception.getMessage());

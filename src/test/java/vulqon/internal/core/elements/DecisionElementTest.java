@@ -22,7 +22,7 @@ class DecisionElementTest {
         var context = new ProcessContext();
 
         // Act & Assert
-        assertDoesNotThrow(() -> decision.execute(context));
+        assertDoesNotThrow(() -> decision.execute(context, null));
     }
 
     @Test

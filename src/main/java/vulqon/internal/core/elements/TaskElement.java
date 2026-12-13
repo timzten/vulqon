@@ -3,6 +3,7 @@ package vulqon.internal.core.elements;
 import lombok.Getter;
 import lombok.experimental.SuperBuilder;
 import vulqon.api.ProcessContext;
+import vulqon.api.ProcessRegistry;
 import vulqon.api.ProcessTask;
 import vulqon.internal.core.ProcessDefinition;
 
@@ -14,7 +15,7 @@ public class TaskElement extends BaseElement {
     private String className;
 
     @Override
-    public void execute(ProcessContext context) {
+    public void execute(ProcessContext context, ProcessRegistry registry) {
         if (className == null || className.isBlank()) {
             throw new IllegalStateException("Task element '" + getId() + "' has no class name configured");
         }
