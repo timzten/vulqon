@@ -1,6 +1,7 @@
 package vulqon.internal.core;
 
 import org.junit.jupiter.api.Test;
+import vulqon.api.ProcessContext;
 import vulqon.internal.core.elements.BaseElement;
 import vulqon.internal.core.elements.ConnectionElement;
 import vulqon.internal.core.elements.StartElement;
@@ -29,7 +30,7 @@ class ProcessDefinitionTest {
         var process = new ProcessDefinition("process-1", "Test", List.of(start, connection, task));
 
         // Act
-        var next = start.getNext(process);
+        var next = start.getNext(process, new ProcessContext());
 
         // Assert
         assertSame(task, next.orElseThrow());

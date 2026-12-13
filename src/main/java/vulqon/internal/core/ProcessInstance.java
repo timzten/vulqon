@@ -1,12 +1,15 @@
 package vulqon.internal.core;
 
+import vulqon.api.ProcessContext;
 import vulqon.internal.core.elements.BaseElement;
 
 public class ProcessInstance {
     private final ProcessDefinition process;
+    private final ProcessContext context;
 
-    public ProcessInstance(ProcessDefinition process) {
+    public ProcessInstance(ProcessDefinition process, ProcessContext context) {
         this.process = process;
+        this.context = context;
     }
 
     public void start() {
@@ -15,8 +18,8 @@ public class ProcessInstance {
 
         while (next.isPresent()) {
             var element = next.get();
-            element.execute();
-            next = element.getNext(process);
+            element.execute(context);
+            next = element.getNext(process, context);
         }
     }
 }

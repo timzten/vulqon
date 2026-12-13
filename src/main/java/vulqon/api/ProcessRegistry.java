@@ -71,11 +71,11 @@ public class ProcessRegistry {
      * @throws NullPointerException if {@code id} is {@code null}
      * @throws IllegalArgumentException if no process with this ID is loaded
      */
-    public void startProcessInstance(String id) {
+    public void startProcessInstance(String id, ProcessContext context) {
         Objects.requireNonNull(id, "id must not be null");
 
         var process = this.processes.get(id);
-        var processInstance = new ProcessInstance(process);
+        var processInstance = new ProcessInstance(process, context);
         processInstance.start();
     }
 }
