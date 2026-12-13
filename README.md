@@ -53,12 +53,13 @@ Add `vulqon-core` as a dependency to your Maven project:
 <dependency>
     <groupId>io.github.timzten</groupId>
     <artifactId>vulqon-core</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
-The artifact will be available after the first Maven Central release. For a
-local checkout, build and install the modules first with `mvn install`.
+The `0.1.1` artifact will be available from Maven Central after that release is
+published. For a local checkout, build and install the modules first with
+`mvn install`.
 
 Implement a task with a public no-argument constructor, for example:
 

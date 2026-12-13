@@ -5,8 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>io.github.timzten</groupId>
-        <artifactId>vulqon</artifactId>
-        <version>0.1.0</version>
+        <artifactId>vulqon-parent</artifactId>
+        <version>0.1.1</version>
     </parent>
 
     <artifactId>vulqon-exmaples</artifactId>

@@ -4,8 +4,10 @@ Vulqon uses Semantic Versioning. Development builds use `-SNAPSHOT`; a release
 is created by pushing a `vMAJOR.MINOR.PATCH` tag. The release workflow derives
 the Maven version from the tag, runs the full Maven `deploy` lifecycle (including
 tests and artifact signing), and publishes the parent POM and `vulqon-core` to
-Maven Central. The release reactor is explicitly limited to `vulqon-core` and
-its required upstream projects, so the example module is never deployed.
+Maven Central. The published parent coordinate is
+`io.github.timzten:vulqon-parent`; the release reactor is explicitly limited to
+`vulqon-core` and its required upstream projects, so the example module is never
+deployed.
 
 ## One-time setup
 
@@ -28,8 +30,8 @@ After merging the changes intended for the release to `main`, create and push a
 SemVer tag:
 
 ```shell
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 The workflow rejects tags that do not match `vMAJOR.MINOR.PATCH`. It changes
