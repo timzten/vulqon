@@ -1,5 +1,8 @@
 # Vulqon
 
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.timzten/vulqon-core)](https://central.sonatype.com/artifact/io.github.timzten/vulqon-core)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Vulqon is a Java workflow engine that turns process diagrams created in
 [draw.io / diagrams.net](https://www.diagrams.net/) into executable workflows.
 Define the flow visually, implement its actions as Java tasks, and let Vulqon
