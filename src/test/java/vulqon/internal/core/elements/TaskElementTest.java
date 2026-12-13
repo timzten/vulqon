@@ -1,0 +1,126 @@
+package vulqon.internal.core.elements;
+
+import org.junit.jupiter.api.Test;
+import vulqon.api.ProcessContext;
+import vulqon.internal.core.ProcessDefinition;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class TaskElementTest {
+    @Test
+    void execute_shouldFail_whenClassNameIsNull() {
+        // Arrange
+        var taskElement = TaskElement.builder()
+                .id("task-1")
+                .className(null)
+                .build();
+
+        // Act
+        var exception = assertThrows(
+                IllegalStateException.class,
+                () -> taskElement.execute(new ProcessContext()));
+
+        // Assert
+        assertEquals("Task element 'task-1' has no class name configured", exception.getMessage());
+    }
+
+    @Test
+    void execute_shouldFail_whenClassNameIsBlank() {
+        // Arrange
+        var taskElement = TaskElement.builder()
+                .id("task-1")
+                .className("   ")
+                .build();
+
+        // Act
+        var exception = assertThrows(
+                IllegalStateException.class,
+                () -> taskElement.execute(new ProcessContext()));
+
+        // Assert
+        assertEquals("Task element 'task-1' has no class name configured", exception.getMessage());
+    }
+
+    @Test
+    void execute_shouldFail_whenConfiguredClassDoesNotImplementProcessTask() {
+        // Arrange
+        var taskElement = TaskElement.builder()
+                .id("task-1")
+                .className(String.class.getName())
+                .build();
+
+        // Act
+        var exception = assertThrows(
+                IllegalStateException.class,
+                () -> taskElement.execute(new ProcessContext()));
+
+        // Assert
+        assertEquals("Could not create task class '" + String.class.getName() + "'", exception.getMessage());
+        assertInstanceOf(ClassCastException.class, exception.getCause());
+    }
+
+    @Test
+    void execute_shouldFail_whenConfiguredClassDoesNotExist() {
+        // Arrange
+        var taskElement = TaskElement.builder()
+                .id("task-1")
+                .className("missing.Task")
+                .build();
+
+        // Act
+        var exception = assertThrows(
+                IllegalStateException.class,
+                () -> taskElement.execute(new ProcessContext()));
+
+        // Assert
+        assertEquals("Could not create task class 'missing.Task'", exception.getMessage());
+        assertInstanceOf(ClassNotFoundException.class, exception.getCause());
+    }
+
+    @Test
+    void getNext_shouldReturnConnectedElement_whenConnectionExists() {
+        // Arrange
+        var task = TaskElement.builder()
+                .id("task-1")
+                .build();
+        var connection = ConnectionElement.builder()
+                .source("task-1")
+                .target("task-2")
+                .build();
+        var nextTask = TaskElement.builder()
+                .id("task-2")
+                .build();
+        var process = new ProcessDefinition(
+                "process-1",
+                "Test",
+                List.of(task, connection, nextTask));
+
+        // Act
+        var next = task.getNext(process, new ProcessContext());
+
+        // Assert
+        assertTrue(next.isPresent());
+        assertSame(nextTask, next.orElseThrow());
+    }
+
+    @Test
+    void getNext_shouldReturnEmpty_whenConnectionDoesNotExist() {
+        // Arrange
+        var task = TaskElement.builder()
+                .id("task-1")
+                .build();
+        var process = new ProcessDefinition("process-1", "Test", List.of(task));
+
+        // Act
+        var next = task.getNext(process, new ProcessContext());
+
+        // Assert
+        assertTrue(next.isEmpty());
+    }
+}
