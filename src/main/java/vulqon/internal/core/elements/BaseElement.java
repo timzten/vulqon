@@ -2,12 +2,19 @@ package vulqon.internal.core.elements;
 
 import lombok.Data;
 import lombok.experimental.SuperBuilder;
+import vulqon.internal.core.ProcessDefinition;
+
+import java.util.Optional;
 
 
 @Data
 @SuperBuilder
-public class BaseElement {
+public abstract class BaseElement {
     private String id;
     private String label;
     private String type;
+
+    public abstract void execute();
+
+    public abstract Optional<BaseElement> getNext(ProcessDefinition process);
 }

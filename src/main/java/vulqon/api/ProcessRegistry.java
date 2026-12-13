@@ -1,18 +1,36 @@
 package vulqon.api;
 
-import vulqon.internal.core.DefaultProcessRegistry;
+import vulqon.internal.core.ProcessDefinition;
+import vulqon.internal.core.ProcessInstance;
+import vulqon.internal.drawio.DrawioParser;
+import vulqon.internal.drawio.DrawioProcessMapper;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Optional;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
-public interface ProcessRegistry {
+public class ProcessRegistry {
+    private final DrawioParser parser;
+    private final DrawioProcessMapper mapper;
+    private final Map<String, ProcessDefinition> processes;
+
     /**
      * Creates the default process registry implementation.
      *
      * @return a ready-to-use process registry
      */
-    static ProcessRegistry createDefault() {
-        return new DefaultProcessRegistry();
+    public static ProcessRegistry createDefault() {
+        return new ProcessRegistry(new DrawioParser(), new DrawioProcessMapper());
+    }
+
+    public ProcessRegistry(DrawioParser parser, DrawioProcessMapper mapper) {
+        this.parser = Objects.requireNonNull(parser, "parser must not be null");
+        this.mapper = Objects.requireNonNull(mapper, "mapper must not be null");
+        this.processes = new ConcurrentHashMap<>();
     }
 
     /**
@@ -25,14 +43,39 @@ public interface ProcessRegistry {
      *                                  or diagram does not contain a valid process ID
      * @throws java.io.UncheckedIOException if files cannot be read
      */
-    void loadDirectory(Path directory);
+    public void loadDirectory(Path directory) {
+        Objects.requireNonNull(directory, "directory must not be null");
+
+        if (!Files.isDirectory(directory)) {
+            throw new IllegalArgumentException("Given path is not a directory: " + directory);
+        }
+
+        try (var files = Files.newDirectoryStream(directory, "*.drawio")) {
+            for (Path file : files) {
+                var result = this.parser.parse(file);
+
+                for (var diagram : result.getDiagram()) {
+                    var definition = this.mapper.toProcessDefinition(diagram);
+                    processes.put(definition.id(), definition);
+                }
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not read Draw.io files from " + directory, e);
+        }
+    }
 
     /**
-     * Returns the process definition with the given ID.
+     * Starts the process with the given ID.
      *
-     * @param id the process ID
-     * @return the matching process definition, or an empty optional if no process with this ID is loaded
+     * @param id the ID of the process to start
      * @throws NullPointerException if {@code id} is {@code null}
+     * @throws IllegalArgumentException if no process with this ID is loaded
      */
-    Optional<ProcessDefinition> getProcessDefinition(String id);
+    public void startProcessInstance(String id) {
+        Objects.requireNonNull(id, "id must not be null");
+
+        var process = this.processes.get(id);
+        var processInstance = new ProcessInstance(process);
+        processInstance.start();
+    }
 }

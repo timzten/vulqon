@@ -3,8 +3,7 @@ package vulqon.internal.drawio;
 import io.github.timzten.vulqon.drawio.generated.DiagramType;
 import io.github.timzten.vulqon.drawio.generated.UserObjectType;
 import jakarta.xml.bind.JAXBElement;
-import vulqon.api.ProcessDefinition;
-import vulqon.internal.core.DefaultProcessDefinition;
+import vulqon.internal.core.ProcessDefinition;
 import vulqon.internal.core.elements.*;
 
 import javax.xml.namespace.QName;
@@ -24,7 +23,7 @@ public class DrawioProcessMapper {
 
         var id = requireProcessId(diagram);
         var elements = mapElements(diagram);
-        return new DefaultProcessDefinition(id, diagram.getName(), elements);
+        return new ProcessDefinition(id, diagram.getName(), elements);
     }
 
     private String requireProcessId(DiagramType diagram) {

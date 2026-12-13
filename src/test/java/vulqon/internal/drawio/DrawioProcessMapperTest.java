@@ -3,7 +3,7 @@ package vulqon.internal.drawio;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import io.github.timzten.vulqon.drawio.generated.MxGraphModelType;
-import vulqon.api.ProcessDefinition;
+import vulqon.internal.core.ProcessDefinition;
 import vulqon.internal.core.elements.ConnectionElement;
 import vulqon.internal.core.elements.DecisionElement;
 import vulqon.internal.core.elements.EndElement;
