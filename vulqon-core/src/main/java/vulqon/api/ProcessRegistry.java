@@ -29,15 +29,19 @@ public class ProcessRegistry {
     private final Map<String, ProcessDefinition> processes;
 
     /**
-     * Creates the default process registry implementation.
-     *
-     * @return a ready-to-use process registry
+     * Creates a process registry.
      */
-    public static ProcessRegistry createDefault() {
-        return new ProcessRegistry(new DrawioParser(), new DrawioProcessMapper());
+    public ProcessRegistry() {
+        this(new DrawioParser(), new DrawioProcessMapper());
     }
 
-    public ProcessRegistry(DrawioParser parser, DrawioProcessMapper mapper) {
+    /**
+     * Creates a process registry with the given parser and mapper.
+     *
+     * @param parser the parser used to read Draw.io files
+     * @param mapper the mapper used to convert diagrams to process definitions
+     */
+    ProcessRegistry(DrawioParser parser, DrawioProcessMapper mapper) {
         this.parser = Objects.requireNonNull(parser, "parser must not be null");
         this.mapper = Objects.requireNonNull(mapper, "mapper must not be null");
         this.processes = new ConcurrentHashMap<>();
@@ -120,7 +124,7 @@ public class ProcessRegistry {
             throw new ProcessExecutionException("Multiple processes with name '" + name + "' are loaded");
         }
 
-        runProcessInstance(matchingProcesses.get(0), context);
+        runProcessInstance(matchingProcesses.getFirst(), context);
     }
 
     private void runProcessInstance(ProcessDefinition process, ProcessContext context) {

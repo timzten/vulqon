@@ -30,8 +30,8 @@ After merging the changes intended for the release to `main`, create and push a
 SemVer tag:
 
 ```shell
-git tag v0.1.3
-git push origin v0.1.3
+git tag v0.1.4
+git push origin v0.1.4
 ```
 
 The workflow rejects tags that do not match `vMAJOR.MINOR.PATCH`. It changes

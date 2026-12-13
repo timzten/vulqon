@@ -56,11 +56,11 @@ Add `vulqon-core` as a dependency to your Maven project:
 <dependency>
     <groupId>io.github.timzten</groupId>
     <artifactId>vulqon-core</artifactId>
-    <version>0.1.3</version>
+    <version>0.1.4</version>
 </dependency>
 ```
 
-The `0.1.3` artifact will be available from Maven Central after that release is
+The `0.1.4` artifact will be available from Maven Central after that release is
 published. For a local checkout, build and install the modules first with
 `mvn install`.
 
@@ -90,7 +90,7 @@ import java.nio.file.Path;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
 
-var registry = ProcessRegistry.createDefault();
+var registry = new ProcessRegistry();
 registry.loadDirectory(Path.of("src/main/resources/processes"));
 
 var context = new ProcessContext();

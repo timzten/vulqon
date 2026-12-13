@@ -8,7 +8,7 @@ import java.nio.file.Path;
 public class Main {
     public static void main(String[] args) {
         try {
-            var registry = ProcessRegistry.createDefault();
+            var registry = new ProcessRegistry();
             registry.loadDirectory(Path.of("vulqon-examples/src/main/resources"));
 
             var context = new ProcessContext();
