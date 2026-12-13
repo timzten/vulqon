@@ -24,7 +24,7 @@ Vulqon is a Maven multi-module project and requires Java 21.
 
 - [`vulqon-core`](vulqon-core/) contains the process API and runtime, including
   Draw.io parsing, task discovery, and process execution.
-- [`vulqon-exmaples`](vulqon-examples/) contains a runnable example, custom
+- [`vulqon-examples`](vulqon-examples/) contains a runnable example, custom
   tasks, and the sample diagram `processes.drawio`.
 
 ## Build and run the example
