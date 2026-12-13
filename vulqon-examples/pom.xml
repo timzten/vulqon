@@ -6,10 +6,10 @@
     <parent>
         <groupId>io.github.timzten</groupId>
         <artifactId>vulqon-parent</artifactId>
-        <version>0.1.1</version>
+        <version>0.1.2</version>
     </parent>
 
-    <artifactId>vulqon-exmaples</artifactId>
+    <artifactId>vulqon-examples</artifactId>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

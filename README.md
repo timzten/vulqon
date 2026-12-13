@@ -24,7 +24,7 @@ Vulqon is a Maven multi-module project and requires Java 21.
 
 - [`vulqon-core`](vulqon-core/) contains the process API and runtime, including
   Draw.io parsing, task discovery, and process execution.
-- [`vulqon-exmaples`](vulqon-exmaples/) contains a runnable example, custom
+- [`vulqon-exmaples`](vulqon-examples/) contains a runnable example, custom
   tasks, and the sample diagram `processes.drawio`.
 
 ## Build and run the example
@@ -38,7 +38,7 @@ mvn package
 Then run `vulqon.Main` from your IDE with the repository root as the working
 directory. It uses [Project Euler Problem 1](https://projecteuler.net/problem=1)
 as a workflow example: it loads the diagram from
-`vulqon-exmaples/src/main/resources`, initializes the process variables, and
+`vulqon-examples`, initializes the process variables, and
 starts the process with the diagram ID.
 
 The example's `IncrementCounter` and `UpdateResult` classes show how to implement
@@ -53,11 +53,11 @@ Add `vulqon-core` as a dependency to your Maven project:
 <dependency>
     <groupId>io.github.timzten</groupId>
     <artifactId>vulqon-core</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
 </dependency>
 ```
 
-The `0.1.1` artifact will be available from Maven Central after that release is
+The `0.1.2` artifact will be available from Maven Central after that release is
 published. For a local checkout, build and install the modules first with
 `mvn install`.
 

@@ -6,7 +6,7 @@
 
     <groupId>io.github.timzten</groupId>
     <artifactId>vulqon-parent</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
     <packaging>pom</packaging>
 
     <name>Vulqon</name>
@@ -15,7 +15,7 @@
 
     <modules>
         <module>vulqon-core</module>
-        <module>vulqon-exmaples</module>
+        <module>vulqon-examples</module>
     </modules>
 
     <properties>

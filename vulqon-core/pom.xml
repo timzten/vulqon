@@ -7,7 +7,7 @@
     <parent>
         <groupId>io.github.timzten</groupId>
         <artifactId>vulqon-parent</artifactId>
-        <version>0.1.1</version>
+        <version>0.1.2</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -152,7 +152,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.6.1</version>
                 <configuration>
-                    <argLine>-Xshare:off -javaagent:${org.mockito:mockito-core:jar}</argLine>
+                    <argLine>-Xshare:off</argLine>
                 </configuration>
             </plugin>
             <plugin>
