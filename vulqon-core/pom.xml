@@ -14,7 +14,7 @@
     <artifactId>vulqon-core</artifactId>
     <name>Vulqon Core</name>
     <description>The core runtime and API for executing Draw.io process diagrams with Vulqon.</description>
-    <url>https://github.com/timzten/Vulqon</url>
+    <url>https://github.com/timzten/vulqon</url>
 
     <licenses>
         <license>
@@ -32,9 +32,9 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://github.com/timzten/Vulqon.git</connection>
-        <developerConnection>scm:git:git@github.com:timzten/Vulqon.git</developerConnection>
-        <url>https://github.com/timzten/Vulqon</url>
+        <connection>scm:git:https://github.com/timzten/vulqon.git</connection>
+        <developerConnection>scm:git:git@github.com:timzten/vulqon.git</developerConnection>
+        <url>https://github.com/timzten/vulqon</url>
         <tag>HEAD</tag>
     </scm>
 
