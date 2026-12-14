@@ -31,6 +31,7 @@ class WorkflowExecutionIT {
     static void loadProcesses() {
         registry = new ProcessRegistry();
         registry.loadDirectory(Path.of("src/test/resources/integration"));
+        registry.setLoggingEnabled(true);
     }
 
     static Stream<Arguments> workflowCases() {

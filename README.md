@@ -1,12 +1,15 @@
 # Vulqon
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.timzten/vulqon-core)](https://central.sonatype.com/artifact/io.github.timzten/vulqon-core)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
+[![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/21/)
 
 Vulqon is a Java workflow engine that turns process diagrams created in
 [draw.io / diagrams.net](https://www.diagrams.net/) into executable workflows.
 Define the flow visually, implement its actions as Java tasks, and let Vulqon
 load and run the diagram.
+
+---
 
 ## How it works
 
@@ -21,101 +24,154 @@ load and run the diagram.
   these expressions against the process variables; a connection marked as the
   default is used when no condition matches.
 
-Vulqon is a Maven multi-module project and requires Java 21.
+---
 
 ## Modules
 
 - [`vulqon-core`](vulqon-core/) contains the process API and runtime, including
   Draw.io parsing, task loading, and process execution.
-- [`vulqon-examples`](vulqon-examples/) contains a runnable example, custom
-  tasks, and the sample diagram `processes.drawio`.
+- [`vulqon-examples`](vulqon-examples/) contains runnable examples that model
+  and solve the first two Project Euler problems, along with custom tasks and
+  the sample diagram `processes.drawio`.
 
-## Build and run the example
+## Getting Started
 
-From the repository root, build the example and its core dependency:
+### Installation
 
-```shell
-mvn package
-```
-
-Then run `vulqon.Main` from your IDE with the repository root as the working
-directory. It uses [Project Euler Problem 1](https://projecteuler.net/problem=1)
-as a workflow example: it loads the diagram from
-`vulqon-examples`, initializes the process variables, and
-starts the process with the diagram name `Problem 1`.
-
-The example's `IncrementCounter` and `UpdateResult` classes show how to implement
-tasks. Their fully qualified class names are referenced by the `className`
-fields of task elements in the diagram.
-
-## Use Vulqon in a process
+---
 
 Add `vulqon-core` as a dependency to your Maven project:
-
 ```xml
 <dependency>
     <groupId>io.github.timzten</groupId>
     <artifactId>vulqon-core</artifactId>
-    <version>0.1.4</version>
+    <version>0.1.5</version>
 </dependency>
 ```
 
-The `0.1.4` artifact will be available from Maven Central after that release is
-published. For a local checkout, build and install the modules first with
-`mvn install`.
+---
 
-Implement a task with a public no-argument constructor, for example:
+### Import the Provided Element Library
 
+The repository includes [vulqon-library.xml](vulqon-library.xml), a Draw.io
+custom element library with ready-to-use **Start**, **End**, **Task**,
+**Decision**, **Connection**, and **Process** elements.
+In Draw.io / diagrams.net,
+choose **File > Open Library From > Device** and select `vulqon-library.xml` to
+add the elements to the editor. The library elements include the Vulqon-specific
+`type` and task/connection attributes used when the diagram is loaded.
+
+---
+
+### Draw Your Process
+
+Start by creating your process diagram.
+
+**⚠️ Make sure to use only the elements from the provided element library (including the connection element), as they already contain the necessary properties to be executable.**
+
+The image below shows a minimalist example:
+
+![Minimalist process diagram](docs/images/simple-workflow.png)
+
+Once your diagram is complete, right-click on the task element `Increment counter`
+and choose `Edit Data...`. Enter the fully qualified Java class name of the task
+in the `className` field.
+Here is how the configuration window looks:
+
+![Task element configuration window](docs/images/task-settings.png)
+
+Also, give your process a name so you can reference it later for execution.
+Right-click the toolbar at the bottom of draw.io and select `Rename...`.
+This is what the rename dialog looks like:
+
+![Rename process dialog](docs/images/rename-process.png)
+
+Save the diagram somewhere in your project, for example under a folder called `processes`.
+
+**⚠️ Make sure to save the file with the `.drawio` extension.**
+
+---
+
+### Run the Process
+
+Now, implement your classes, and then you can start the process by its name. The following example demonstrates how:
+
+📄**IncrementCounter.java**
 ```java
-package com.example.tasks;
+package vulqon.tasks;
 
 import vulqon.api.ProcessContext;
 import vulqon.api.interfaces.ProcessTask;
 
-public class Greet implements ProcessTask {
-    @Override
-    public void execute(ProcessContext context) {
-        context.setVariable("message", "Hello from Vulqon");
-    }
+public class IncrementCounter implements ProcessTask {
+  @Override
+  public void execute(ProcessContext context) {
+    var counter = (Integer) context.getVariable("counter");
+    context.setVariable("counter", counter + 1);
+  }
 }
 ```
 
-Create a Draw.io diagram with a start element, task elements, connections, and
-an end element. Set each task element's `className` to its task's fully qualified
-class name (here, `com.example.tasks.Greet`). Give the diagram a process ID,
-then load and start it:
-
+📄**Main.java**
 ```java
+package vulqon;
+
 import java.nio.file.Path;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
 
-var registry = new ProcessRegistry();
-registry.loadDirectory(Path.of("src/main/resources/processes"));
+public class Main {
+    public static void main(String[] args) {
+        var registry = new ProcessRegistry();
+        registry.setLoggingEnabled(true); // Optional: log each process step at INFO level
+        registry.loadDirectory(Path.of("src/main/resources/processes"));
 
-var context = new ProcessContext();
-registry.startProcessInstanceByName("Your diagram name", context);
+        var context = new ProcessContext();
+        context.setVariable("counter", 0);
 
-System.out.println(context.getVariable("message"));
+        registry.startProcessInstanceByName("Test", context);
+
+        System.out.println(context.getVariable("counter")); // Output 1
+    }
+}
 ```
 
-The directory may contain one or more `.drawio` files. Use the diagram's name
-as shown in the Draw.io tab as the first argument to
-`startProcessInstanceByName`. Names must be unique among loaded diagrams;
-use `startProcessInstanceById(id, context)` when starting by ID or when names
-are not unique.
+---
 
-## Draw.io shape library
+## Process Linking
 
-The repository includes [`vulqon-library.xml`](vulqon-library.xml), a Draw.io
-custom shape library with ready-to-use **Start**, **End**, **Task**,
-**Decision**, **Connection**, and **Process** elements. In Draw.io / diagrams.net,
-choose **File > Open Library From > Device** and select `vulqon-library.xml` to
-add the shapes to the editor. The library elements include the Vulqon-specific
-`type` and task/connection attributes used when the diagram is loaded.
+You can reuse existing processes within other processes by using the `Process`
+element. It calls another process
+definition and continues with the next connected element after that process
+returns.
 
-## Releases
+![Process element](docs/images/process-element.png)
 
-Releases are published to Maven Central by pushing a `vMAJOR.MINOR.PATCH` Git
-tag. See [docs/RELEASING.md](docs/RELEASING.md) for the one-time setup and
-release procedure.
+To execute another process, right-click the element in draw.io and select `Edit Link...`. In the dialog that appears, you can choose another process to link.
+
+![Process linking dialog](docs/images/process-linking.png)
+
+In the background, the corresponding process ID is stored in the element. The engine then executes the process with the specified ID.
+
+---
+
+## Element Properties
+
+The following table describes the available element properties, on which elements these can be used, valid values, and descriptions:
+
+| Name       | Element(s)                                                    | Possible Values                                       | Description                                                                                                                                                                                                    |
+|------------|---------------------------------------------------------------|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| type       | Start, End, Task, Decision, Connection, Process | start, end, task, decision, connection, process | Defines how the element is interpreted by the engine.|
+| condition  | Connection                                                    | e.g. `counter % 2 == 0` or `text == 'foo'`          | Controls the flow from a `decision` element. A matching condition selects the connection. All outgoing connections from a decision should either have a condition or one connection should be marked as the default. |
+| isDefault  | Connection                                                    | true, false                                           | Marks a connection as the default path. If no condition matches, this path is taken. Exactly one outgoing connection should be marked as the default when a default route is needed. |
+| className  | Task                                                          | e.g. `vulqon.tasks.IncrementCounter`                  | Fully qualified Java class name of the task implementing `ProcessTask`. |
+| data       | Task, Process                          | JSON object, e.g. `{"counter": 1}`                   | Adds the object's entries to the shared process context before the task or linked process executes. Values remain in the context until explicitly replaced or the context is discarded. |
+
+All of these properties are pre-configured in the provided element library.
+Only the `type` field is already filled — the rest must be completed manually for each element.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

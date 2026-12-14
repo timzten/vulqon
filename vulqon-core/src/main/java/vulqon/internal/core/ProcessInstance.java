@@ -6,7 +6,11 @@ import vulqon.api.exceptions.ProcessExecutionException;
 import vulqon.api.interfaces.VulqonException;
 import vulqon.internal.core.elements.BaseElement;
 
+import java.util.logging.Logger;
+
 public class ProcessInstance {
+    private static final Logger LOGGER = Logger.getLogger(ProcessInstance.class.getName());
+
     private final ProcessDefinition process;
     private final ProcessContext context;
     private final ProcessRegistry registry;
@@ -24,6 +28,10 @@ public class ProcessInstance {
         while (next.isPresent()) {
             var element = next.get();
             try {
+                if (registry.isLoggingEnabled()) {
+                    LOGGER.info(() -> "Executing process '" + process.name() + "' (" + process.id()
+                            + ") at element '" + element.getId() + "' (" + element.getType() + ")");
+                }
                 element.execute(context, registry);
                 next = element.getNext(process, context);
             } catch (ProcessExecutionException e) {

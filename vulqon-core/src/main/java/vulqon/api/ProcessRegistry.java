@@ -27,12 +27,36 @@ public class ProcessRegistry {
     private final DrawioParser parser;
     private final DrawioProcessMapper mapper;
     private final Map<String, ProcessDefinition> processes;
+    private volatile boolean loggingEnabled;
 
     /**
      * Creates a process registry.
      */
     public ProcessRegistry() {
         this(new DrawioParser(), new DrawioProcessMapper());
+    }
+
+    /**
+     * Enables or disables logging for each process step.
+     *
+     * <p>Logging is disabled by default. When enabled, process steps are logged
+     * using {@code java.util.logging} at the {@code INFO} level.</p>
+     *
+     * @param loggingEnabled whether process-step logging should be enabled
+     */
+    @SuppressWarnings("LombokSetterOnClass")
+    public void setLoggingEnabled(boolean loggingEnabled) {
+        this.loggingEnabled = loggingEnabled;
+    }
+
+    /**
+     * Returns whether process-step logging is enabled.
+     *
+     * @return {@code true} if process-step logging is enabled
+     */
+    @SuppressWarnings("LombokGetterOnClass")
+    public boolean isLoggingEnabled() {
+        return loggingEnabled;
     }
 
     /**
