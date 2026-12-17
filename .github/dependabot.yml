@@ -4,7 +4,6 @@ updates:
   - package-ecosystem: "maven"
     directories:
       - "/vulqon-core"
-      - "/vulqon-examples"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
