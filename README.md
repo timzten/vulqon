@@ -45,7 +45,7 @@ Add `vulqon-core` as a dependency to your Maven project:
 <dependency>
     <groupId>io.github.timzten</groupId>
     <artifactId>vulqon-core</artifactId>
-    <version>0.1.5</version>
+    <version>0.1.6</version>
 </dependency>
 ```
 
