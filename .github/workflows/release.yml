@@ -68,4 +68,4 @@ jobs:
           CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
           CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
           MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
-        run: mvn --batch-mode --no-transfer-progress --activate-profiles release -pl :vulqon-core -am deploy
+        run: mvn --batch-mode --no-transfer-progress --activate-profiles release -pl :vulqon-core,:vulqon-spring-boot-starter -am deploy
