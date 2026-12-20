@@ -7,6 +7,8 @@ import vulqon.internal.drawio.DrawioProcessMapper;
 import vulqon.api.exceptions.DrawioImportException;
 import vulqon.api.exceptions.ProcessDefinitionException;
 import vulqon.api.exceptions.ProcessExecutionException;
+import vulqon.spi.ProcessTaskResolver;
+import vulqon.internal.core.DefaultProcessTaskResolver;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -20,12 +22,14 @@ import java.util.concurrent.ConcurrentHashMap;
  * Registry for process definitions loaded from Draw.io files.
  *
  * <p>Use this class to load process definitions from a directory and start
- * process instances by process name or ID. Task classes are loaded by their
- * fully qualified names from the corresponding task elements.</p>
+ * process instances by process name or ID. Tasks are resolved using the
+ * configured {@link ProcessTaskResolver}; the default resolver loads task
+ * classes by their fully qualified names.</p>
  */
 public class ProcessRegistry {
     private final DrawioParser parser;
     private final DrawioProcessMapper mapper;
+    private final ProcessTaskResolver taskResolver;
     private final Map<String, ProcessDefinition> processes;
     private volatile boolean loggingEnabled;
 
@@ -33,7 +37,16 @@ public class ProcessRegistry {
      * Creates a process registry.
      */
     public ProcessRegistry() {
-        this(new DrawioParser(), new DrawioProcessMapper());
+        this(new DrawioParser(), new DrawioProcessMapper(), new DefaultProcessTaskResolver());
+    }
+
+    /**
+     * Creates a process registry using the given task resolver.
+     *
+     * @param taskResolver the resolver used to create or locate tasks
+     */
+    public ProcessRegistry(ProcessTaskResolver taskResolver) {
+        this(new DrawioParser(), new DrawioProcessMapper(), taskResolver);
     }
 
     /**
@@ -66,8 +79,13 @@ public class ProcessRegistry {
      * @param mapper the mapper used to convert diagrams to process definitions
      */
     ProcessRegistry(DrawioParser parser, DrawioProcessMapper mapper) {
+        this(parser, mapper, new DefaultProcessTaskResolver());
+    }
+
+    ProcessRegistry(DrawioParser parser, DrawioProcessMapper mapper, ProcessTaskResolver taskResolver) {
         this.parser = Objects.requireNonNull(parser, "parser must not be null");
         this.mapper = Objects.requireNonNull(mapper, "mapper must not be null");
+        this.taskResolver = Objects.requireNonNull(taskResolver, "taskResolver must not be null");
         this.processes = new ConcurrentHashMap<>();
     }
 
@@ -152,7 +170,7 @@ public class ProcessRegistry {
     }
 
     private void runProcessInstance(ProcessDefinition process, ProcessContext context) {
-        var processInstance = new ProcessInstance(process, context, this);
+        var processInstance = new ProcessInstance(process, context, this, taskResolver);
         processInstance.start();
     }
 }

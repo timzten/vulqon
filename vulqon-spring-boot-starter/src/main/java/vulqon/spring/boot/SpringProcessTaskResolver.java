@@ -1,0 +1,64 @@
+package vulqon.spring.boot;
+
+import org.springframework.beans.BeansException;
+import org.springframework.context.ApplicationContext;
+import vulqon.api.exceptions.TaskExecutionException;
+import vulqon.api.interfaces.ProcessTask;
+import vulqon.spi.ProcessTaskResolver;
+
+import java.util.Objects;
+
+/**
+ * Resolves Vulqon tasks from Spring beans.
+ *
+ * <p>Bean names are preferred. For backward compatibility, a fully qualified
+ * {@link ProcessTask} class name is also accepted when exactly one matching
+ * Spring bean exists.</p>
+ */
+public final class SpringProcessTaskResolver implements ProcessTaskResolver {
+    private final ApplicationContext applicationContext;
+
+    public SpringProcessTaskResolver(ApplicationContext applicationContext) {
+        this.applicationContext = Objects.requireNonNull(applicationContext, "applicationContext must not be null");
+    }
+
+    @Override
+    public ProcessTask resolve(String identifier) {
+        Objects.requireNonNull(identifier, "identifier must not be null");
+
+        if (applicationContext.containsBean(identifier)) {
+            try {
+                return applicationContext.getBean(identifier, ProcessTask.class);
+            } catch (BeansException e) {
+                throw new TaskExecutionException(
+                        "Spring bean '" + identifier + "' is not a usable ProcessTask", e);
+            }
+        }
+
+        Class<? extends ProcessTask> taskClass;
+        try {
+            taskClass = Class.forName(identifier).asSubclass(ProcessTask.class);
+        } catch (ReflectiveOperationException | ClassCastException e) {
+            throw new TaskExecutionException(
+                    "No Spring task bean or ProcessTask class found for '" + identifier + "'", e);
+        }
+
+        String[] beanNames = applicationContext.getBeanNamesForType(taskClass);
+        if (beanNames.length == 0) {
+            throw new TaskExecutionException(
+                    "No Spring bean found for task class '" + identifier + "'");
+        }
+        if (beanNames.length > 1) {
+            throw new TaskExecutionException(
+                    "Multiple Spring beans found for task class '" + identifier + "': "
+                            + String.join(", ", beanNames));
+        }
+
+        try {
+            return applicationContext.getBean(beanNames[0], ProcessTask.class);
+        } catch (BeansException e) {
+            throw new TaskExecutionException(
+                    "Could not get Spring task bean '" + beanNames[0] + "'", e);
+        }
+    }
+}

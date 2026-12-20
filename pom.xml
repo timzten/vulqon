@@ -6,7 +6,7 @@
 
     <groupId>io.github.timzten</groupId>
     <artifactId>vulqon-parent</artifactId>
-    <version>0.1.6</version>
+    <version>0.1.7</version>
     <packaging>pom</packaging>
 
     <name>Vulqon</name>
@@ -15,11 +15,13 @@
 
     <modules>
         <module>vulqon-core</module>
+        <module>vulqon-spring-boot-starter</module>
         <module>vulqon-examples</module>
     </modules>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
+        <spring-boot.version>4.2.1</spring-boot.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 

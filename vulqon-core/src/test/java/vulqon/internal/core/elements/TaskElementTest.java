@@ -5,6 +5,7 @@ import vulqon.api.ProcessContext;
 import vulqon.api.exceptions.TaskExecutionException;
 import vulqon.internal.core.ProcessDefinition;
 import vulqon.api.interfaces.ProcessTask;
+import vulqon.spi.ProcessTaskResolver;
 
 import java.util.List;
 
@@ -29,6 +30,26 @@ class TaskElementTest {
         public void execute(ProcessContext context) {
             throw new IllegalArgumentException("Task input is invalid");
         }
+    }
+
+    @Test
+    void execute_shouldResolveTaskUsingRegistryResolver() {
+        // Arrange
+        ProcessTaskResolver taskResolver = identifier -> {
+            assertEquals("springTask", identifier);
+            return context -> context.setVariable("resolved", true);
+        };
+        var taskElement = TaskElement.builder()
+                .id("task-1")
+                .className("springTask")
+                .build();
+        var context = new ProcessContext();
+
+        // Act
+        taskElement.executeWithTaskResolver(context, null, taskResolver);
+
+        // Assert
+        assertEquals(true, context.getVariable("resolved"));
     }
 
     @Test

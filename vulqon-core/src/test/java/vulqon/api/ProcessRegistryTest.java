@@ -10,6 +10,7 @@ import vulqon.internal.drawio.DrawioParser;
 import vulqon.internal.drawio.DrawioProcessMapper;
 import vulqon.api.exceptions.ProcessDefinitionException;
 import vulqon.api.exceptions.ProcessExecutionException;
+import vulqon.spi.ProcessTaskResolver;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -113,7 +114,8 @@ class ProcessRegistryTest {
         registry.startProcessInstanceById("source-process", context);
 
         // Assert
-        verify(targetStart).execute(context, registry);
+        verify(targetStart).executeWithTaskResolver(
+                eq(context), eq(registry), any(ProcessTaskResolver.class));
     }
 
     @Test
@@ -135,7 +137,8 @@ class ProcessRegistryTest {
         registry.startProcessInstanceByName("Named Process", context);
 
         // Assert
-        verify(startElement).execute(context, registry);
+        verify(startElement).executeWithTaskResolver(
+                eq(context), eq(registry), any(ProcessTaskResolver.class));
     }
 
     @Test

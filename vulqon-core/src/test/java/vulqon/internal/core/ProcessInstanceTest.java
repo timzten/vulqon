@@ -6,6 +6,7 @@ import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
 import vulqon.api.exceptions.ProcessExecutionException;
 import vulqon.api.exceptions.TaskExecutionException;
+import vulqon.spi.ProcessTaskResolver;
 import vulqon.internal.core.elements.StartElement;
 import vulqon.internal.core.elements.TaskElement;
 
@@ -25,6 +26,33 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ProcessInstanceTest {
+    @Test
+    void start_shouldResolveTaskUsingProvidedResolver() {
+        // Arrange
+        var start = mock(StartElement.class);
+        var task = TaskElement.builder()
+                .id("task-1")
+                .className("injectedTask")
+                .build();
+        when(start.getId()).thenReturn("start-1");
+        when(start.getNext(any(ProcessDefinition.class), any(ProcessContext.class)))
+                .thenReturn(Optional.of(task));
+        var process = new ProcessDefinition("process-1", "Test", List.of(start, task));
+        var context = new ProcessContext();
+        var registry = mock(ProcessRegistry.class);
+        ProcessTaskResolver resolver = identifier -> {
+            assertEquals("injectedTask", identifier);
+            return taskContext -> taskContext.setVariable("resolved", true);
+        };
+        var instance = new ProcessInstance(process, context, registry, resolver);
+
+        // Act
+        instance.start();
+
+        // Assert
+        assertEquals(true, context.getVariable("resolved"));
+    }
+
     @Test
     void start_shouldExecuteElementsAlongProcessPath() {
         // Arrange
@@ -46,8 +74,10 @@ class ProcessInstanceTest {
 
         // Assert
         InOrder inOrder = inOrder(start, task);
-        inOrder.verify(start).execute(any(ProcessContext.class), eq(registry));
-        inOrder.verify(task).execute(any(ProcessContext.class), eq(registry));
+        inOrder.verify(start).executeWithTaskResolver(
+                any(ProcessContext.class), eq(registry), any(ProcessTaskResolver.class));
+        inOrder.verify(task).executeWithTaskResolver(
+                any(ProcessContext.class), eq(registry), any(ProcessTaskResolver.class));
     }
 
     @Test
@@ -85,7 +115,8 @@ class ProcessInstanceTest {
         instance.start();
 
         // Assert
-        verify(start).execute(any(ProcessContext.class), eq(registry));
+        verify(start).executeWithTaskResolver(
+                any(ProcessContext.class), eq(registry), any(ProcessTaskResolver.class));
     }
 
     @Test
@@ -97,7 +128,8 @@ class ProcessInstanceTest {
         when(start.getId()).thenReturn("task-1");
         when(start.getType()).thenReturn("task");
         doThrow(new TaskExecutionException("Task failed"))
-                .when(start).execute(context, registry);
+                .when(start).executeWithTaskResolver(
+                        eq(context), eq(registry), any(ProcessTaskResolver.class));
         var process = new ProcessDefinition(
                 "process-1", "Test", List.of(start));
         var instance = new ProcessInstance(process, context, registry);
@@ -121,7 +153,8 @@ class ProcessInstanceTest {
         when(start.getId()).thenReturn("task-1");
         when(start.getType()).thenReturn("task");
         doThrow(new IllegalStateException("Unexpected failure"))
-                .when(start).execute(context, registry);
+                .when(start).executeWithTaskResolver(
+                        eq(context), eq(registry), any(ProcessTaskResolver.class));
         var process = new ProcessDefinition(
                 "process-1", "Test", List.of(start));
         var instance = new ProcessInstance(process, context, registry);
