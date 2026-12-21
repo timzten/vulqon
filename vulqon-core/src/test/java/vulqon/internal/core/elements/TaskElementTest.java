@@ -3,6 +3,7 @@ package vulqon.internal.core.elements;
 import org.junit.jupiter.api.Test;
 import vulqon.api.ProcessContext;
 import vulqon.api.exceptions.TaskExecutionException;
+import vulqon.api.exceptions.TaskResolutionException;
 import vulqon.internal.core.ProcessDefinition;
 import vulqon.api.interfaces.ProcessTask;
 import vulqon.spi.ProcessTaskResolver;
@@ -50,6 +51,26 @@ class TaskElementTest {
 
         // Assert
         assertEquals(true, context.getVariable("resolved"));
+    }
+
+    @Test
+    void execute_shouldClassifyResolverFailuresAsTaskResolutionFailures() {
+        var taskElement = TaskElement.builder()
+                .id("task-1")
+                .className("missingTask")
+                .build();
+        ProcessTaskResolver taskResolver = identifier -> {
+            throw new IllegalArgumentException("Unknown task");
+        };
+
+        var exception = assertThrows(
+                TaskResolutionException.class,
+                () -> taskElement.executeWithTaskResolver(new ProcessContext(), null, taskResolver));
+
+        assertEquals(
+                "Could not resolve task 'missingTask' for element 'task-1'",
+                exception.getMessage());
+        assertInstanceOf(IllegalArgumentException.class, exception.getCause());
     }
 
     @Test

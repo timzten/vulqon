@@ -1,5 +1,6 @@
 package vulqon.spi;
 
+import vulqon.api.exceptions.TaskResolutionException;
 import vulqon.api.interfaces.ProcessTask;
 
 /**
@@ -16,6 +17,7 @@ public interface ProcessTaskResolver {
      *
      * @param identifier the task identifier configured in the process diagram
      * @return the task instance to execute
+     * @throws TaskResolutionException if no task can be resolved for the identifier
      */
     ProcessTask resolve(String identifier);
 }

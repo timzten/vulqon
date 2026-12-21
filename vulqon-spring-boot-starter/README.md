@@ -6,7 +6,7 @@ The starter integrates Vulqon with Spring Boot. It lets workflow tasks use Sprin
 
 - Java 21 or newer
 - Spring Boot 4.2.x
-- Vulqon 0.1.8
+- Vulqon 0.1.9
 
 ## Installation
 
@@ -16,7 +16,7 @@ Add the starter to a Spring Boot application's `pom.xml`:
 <dependency>
     <groupId>io.github.timzten</groupId>
     <artifactId>vulqon-spring-boot-starter</artifactId>
-    <version>0.1.8</version>
+    <version>0.1.9</version>
 </dependency>
 ```
 
@@ -24,8 +24,9 @@ The starter brings in `vulqon-core`. It auto-configures a `ProcessTaskResolver` 
 
 ## Create an injectable task
 
-Register each Spring-managed task as a bean. The simplest approach is `@Component` with an explicit, stable bean name:
+Define a Spring-managed service for the task; `@Service` registers it as a bean:
 
+📄**CounterService.java**
 ```java
 import org.springframework.stereotype.Service;
 
@@ -37,8 +38,9 @@ public class CounterService {
 }
 ```
 
-Inject the service into the task with a constructor:
+Register the task as a Spring bean and inject the service through its constructor:
 
+📄**IncrementCounter.java**
 ```java
 import org.springframework.stereotype.Component;
 import vulqon.api.ProcessContext;
@@ -60,7 +62,7 @@ public class IncrementCounter implements ProcessTask {
 }
 ```
 
-`CounterService` can be any Spring bean, for example a `@Service` or a bean declared with `@Bean`. Spring injects it through the task constructor.
+Spring injects `CounterService` through the task constructor. The service can be any Spring bean, such as a `@Service` or a bean declared with `@Bean`.
 
 In the Draw.io task element's `className` field, enter the bean name:
 
@@ -68,7 +70,9 @@ In the Draw.io task element's `className` field, enter the bean name:
 incrementCounter
 ```
 
-The resolver looks up that bean when the task runs. It also supports existing diagrams whose `className` is a fully qualified `ProcessTask` class name, provided exactly one Spring bean of that type exists. If several beans match, use a bean name to disambiguate them.
+Using the bean name is the recommended and stable way to identify a task. The resolver also supports existing diagrams whose `className` is a fully qualified `ProcessTask` class name, provided exactly one matching Spring bean exists. This compatibility fallback loads the class with the application context's classloader without initializing it. It can fail for tasks exposed only through JDK proxies, so use the bean name in that case as well. If several beans match, use a bean name to disambiguate them.
+
+Only load diagrams from trusted sources, and ensure that users who can start processes are authorized to run them.
 
 The task's package must be included in Spring's component scan. You can also register a task with a `@Bean` method instead of `@Component`.
 
@@ -76,6 +80,7 @@ The task's package must be included in Spring's component scan. You can also reg
 
 The auto-configured registry is available for injection, but diagrams are not loaded automatically. `loadDirectory` takes a filesystem **directory** and loads `.drawio` files directly inside it (not an individual file path):
 
+📄**VulqonConfiguration.java**
 ```java
 import java.nio.file.Path;
 import org.springframework.beans.factory.annotation.Value;
@@ -100,6 +105,7 @@ public class VulqonConfiguration {
 
 For local development, create a `processes` directory in the application's working directory and put the diagrams in it. Configure a different path in `application.properties` when needed:
 
+📄**application.properties**
 ```properties
 vulqon.processes-directory=/opt/my-app/processes
 ```
@@ -108,21 +114,24 @@ A path such as `src/main/resources/processes` is a source-tree path, not a relia
 
 ## Use the registry
 
-Inject the registry into a service or controller and pass process input/output through a `ProcessContext`:
+Inject the registry into a controller and pass process input/output through a `ProcessContext`:
 
+📄**WorkflowController.java**
 ```java
-import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
 
-@Service
-public class WorkflowService {
+@RestController
+public class WorkflowController {
     private final ProcessRegistry processRegistry;
 
-    public WorkflowService(ProcessRegistry processRegistry) {
+    public WorkflowController(ProcessRegistry processRegistry) {
         this.processRegistry = processRegistry;
     }
 
+    @PostMapping("/test-process")
     public Integer runTestProcess() {
         var context = new ProcessContext();
         context.setVariable("counter", 0);
@@ -132,26 +141,7 @@ public class WorkflowService {
 }
 ```
 
-`Test` must match the name of the process in the Draw.io diagram. The process should start with `counter` set to `0` and connect to the `IncrementCounter` task; after execution, `runTestProcess()` returns `1`. Process data is passed through `ProcessContext`, while services such as `CounterService` are injected into the task.
-
-## Provide a custom registry
-
-If the application needs to configure the registry itself, declare a `ProcessRegistry` bean that accepts the starter's resolver. The auto-configuration backs off when it sees this bean:
-
-```java
-import org.springframework.context.annotation.Bean;
-import vulqon.api.ProcessRegistry;
-import vulqon.spi.ProcessTaskResolver;
-
-@Bean
-ProcessRegistry processRegistry(ProcessTaskResolver taskResolver) {
-    var registry = new ProcessRegistry(taskResolver);
-    registry.setLoggingEnabled(true);
-    return registry;
-}
-```
-
-Load diagrams separately with an `ApplicationRunner` as above. Do not inject a `ProcessRegistry` into the `@Configuration` class that is currently creating that same registry bean; that creates a dependency cycle.
+Send a `POST` request to `/test-process` to run the process. `Test` must match the name of the process in the Draw.io diagram. The process should start with `counter` set to `0` and connect to the `IncrementCounter` task; after execution, the endpoint returns `1`. Process data is passed through `ProcessContext`, while services such as `CounterService` are injected into the task.
 
 ## Task scope and concurrency
 

@@ -3,7 +3,7 @@ package vulqon.api.exceptions;
 import vulqon.api.interfaces.VulqonException;
 
 /**
- * Indicates that a task could not be created or executed.
+ * Indicates that a task could not be resolved or executed.
  */
 public class TaskExecutionException extends IllegalStateException implements VulqonException {
     public TaskExecutionException(String message) {

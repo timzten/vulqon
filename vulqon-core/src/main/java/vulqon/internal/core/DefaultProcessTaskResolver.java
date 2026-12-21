@@ -1,6 +1,6 @@
 package vulqon.internal.core;
 
-import vulqon.api.exceptions.TaskExecutionException;
+import vulqon.api.exceptions.TaskResolutionException;
 import vulqon.api.interfaces.ProcessTask;
 import vulqon.spi.ProcessTaskResolver;
 
@@ -12,15 +12,19 @@ public final class DefaultProcessTaskResolver implements ProcessTaskResolver {
     public ProcessTask resolve(String identifier) {
         Class<? extends ProcessTask> taskClass;
         try {
-            taskClass = Class.forName(identifier).asSubclass(ProcessTask.class);
-        } catch (ReflectiveOperationException | ClassCastException e) {
-            throw new TaskExecutionException("Could not create task class '" + identifier + "'", e);
+            ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+            if (classLoader == null) {
+                classLoader = DefaultProcessTaskResolver.class.getClassLoader();
+            }
+            taskClass = Class.forName(identifier, false, classLoader).asSubclass(ProcessTask.class);
+        } catch (ReflectiveOperationException | ClassCastException | LinkageError e) {
+            throw new TaskResolutionException("Could not create task class '" + identifier + "'", e);
         }
 
         try {
             return taskClass.getDeclaredConstructor().newInstance();
-        } catch (ReflectiveOperationException e) {
-            throw new TaskExecutionException(
+        } catch (ReflectiveOperationException | LinkageError e) {
+            throw new TaskResolutionException(
                     "Could not create task '" + identifier + "'", e);
         }
     }

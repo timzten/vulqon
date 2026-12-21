@@ -4,9 +4,10 @@ import lombok.Getter;
 import lombok.experimental.SuperBuilder;
 import vulqon.api.ProcessContext;
 import vulqon.api.ProcessRegistry;
+import vulqon.api.exceptions.TaskExecutionException;
+import vulqon.api.exceptions.TaskResolutionException;
 import vulqon.api.interfaces.ProcessTask;
 import vulqon.spi.ProcessTaskResolver;
-import vulqon.api.exceptions.TaskExecutionException;
 import vulqon.internal.core.JsonContextData;
 import vulqon.internal.core.DefaultProcessTaskResolver;
 import vulqon.internal.core.ProcessDefinition;
@@ -28,17 +29,17 @@ public class TaskElement extends BaseElement {
     public void executeWithTaskResolver(
             ProcessContext context, ProcessRegistry registry, ProcessTaskResolver taskResolver) {
         if (className == null || className.isBlank()) {
-            throw new TaskExecutionException("Task element '" + getId() + "' has no class name configured");
+            throw new TaskResolutionException("Task element '" + getId() + "' has no class name configured");
         }
 
         ProcessTask task;
         try {
             task = taskResolver.resolve(className);
-        } catch (TaskExecutionException e) {
+        } catch (TaskResolutionException e) {
             throw e;
         } catch (RuntimeException e) {
-            throw new TaskExecutionException(
-                    "Could not create task '" + className + "' for element '" + getId() + "'", e);
+            throw new TaskResolutionException(
+                    "Could not resolve task '" + className + "' for element '" + getId() + "'", e);
         }
         JsonContextData.apply(data, context, "task", getId());
         try {
