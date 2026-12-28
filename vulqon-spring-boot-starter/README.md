@@ -6,7 +6,6 @@ The starter integrates Vulqon with Spring Boot. It lets workflow tasks use Sprin
 
 - Java 21 or newer
 - Spring Boot 4.2.x
-- Vulqon 0.1.9
 
 ## Installation
 
@@ -16,7 +15,7 @@ Add the starter to a Spring Boot application's `pom.xml`:
 <dependency>
     <groupId>io.github.timzten</groupId>
     <artifactId>vulqon-spring-boot-starter</artifactId>
-    <version>0.1.9</version>
+    <version>0.1.10</version>
 </dependency>
 ```
 
