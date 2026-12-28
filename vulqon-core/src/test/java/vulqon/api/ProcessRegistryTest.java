@@ -142,6 +142,35 @@ class ProcessRegistryTest {
     }
 
     @Test
+    void callProcess_shouldSetInputAndReturnTypedResult(@TempDir Path directory) throws IOException {
+        // Arrange
+        var drawioFile = Files.createFile(directory.resolve("process.drawio"));
+        var processDiagram = diagram("process-id", "Named Process");
+        var startElement = mock(StartElement.class);
+        when(parser.parse(drawioFile)).thenReturn(mxfileWith(processDiagram));
+        when(mapper.toProcessDefinition(processDiagram))
+                .thenReturn(new ProcessDefinition("process-id", "Named Process", List.of(startElement)));
+        when(startElement.getNext(any(ProcessDefinition.class), any(ProcessContext.class)))
+                .thenReturn(Optional.empty());
+        doAnswer(invocation -> {
+            var context = invocation.<ProcessContext>getArgument(0);
+            var input = context.getVariable("input", Integer.class);
+            context.setVariable("result", input + 1);
+            return null;
+        }).when(startElement).executeWithTaskResolver(
+                any(ProcessContext.class), eq(registry), any(ProcessTaskResolver.class));
+        registry.loadDirectory(directory);
+
+        // Act
+        var result = registry.callProcess("Named Process")
+                .withContextVar("input", 41)
+                .andReturn("result", Integer.class);
+
+        // Assert
+        assertEquals(42, result);
+    }
+
+    @Test
     void startProcessInstanceByName_shouldRejectUnknownName() {
         // Arrange
         var context = new ProcessContext();

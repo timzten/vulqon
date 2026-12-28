@@ -73,6 +73,17 @@ public class ProcessRegistry {
     }
 
     /**
+     * Creates a fluent call for the process with the given name.
+     *
+     * @param name the name of the process to call
+     * @return a builder for supplying input variables and retrieving a result
+     * @throws NullPointerException if {@code name} is {@code null}
+     */
+    public ProcessCallBuilder callProcess(String name) {
+        return new ProcessCallBuilder(this, name);
+    }
+
+    /**
      * Creates a process registry with the given parser and mapper.
      *
      * @param parser the parser used to read Draw.io files

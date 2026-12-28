@@ -147,6 +147,16 @@ public class Main {
 }
 ```
 
+Alternatively, the same counter process can be started with the fluent builder:
+
+```java
+Integer result = registry.callProcess("Test")
+        .withContextVar("counter", 0)
+        .andReturn("counter", Integer.class);
+
+System.out.println(result); // Output 1
+```
+
 ---
 
 ## Process Linking
