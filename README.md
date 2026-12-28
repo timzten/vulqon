@@ -115,11 +115,13 @@ import vulqon.api.interfaces.ProcessTask;
 public class IncrementCounter implements ProcessTask {
   @Override
   public void execute(ProcessContext context) {
-    var counter = (Integer) context.getVariable("counter");
+    Integer counter = context.getVariable("counter", Integer.class);
     context.setVariable("counter", counter + 1);
   }
 }
 ```
+
+Pass the expected class to `getVariable` to retrieve a process variable without an explicit cast.
 
 📄**Main.java**
 ```java

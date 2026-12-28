@@ -8,6 +8,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ProcessContextTest {
     @Test
@@ -76,5 +77,41 @@ class ProcessContextTest {
 
         // Assert
         assertEquals(123, value);
+    }
+
+    @Test
+    void getVariable_shouldReturnValueAsRequestedType() {
+        // Arrange
+        var context = new ProcessContext();
+        context.setVariable("customerId", 123);
+
+        // Act
+        Integer value = context.getVariable("customerId", Integer.class);
+
+        // Assert
+        assertEquals(123, value);
+    }
+
+    @Test
+    void getVariable_shouldReturnNullAsRequestedType_whenVariableIsMissing() {
+        // Arrange
+        var context = new ProcessContext();
+
+        // Act
+        Integer value = context.getVariable("missing", Integer.class);
+
+        // Assert
+        assertNull(value);
+    }
+
+    @Test
+    void getVariable_shouldThrow_whenValueIsNotRequestedType() {
+        // Arrange
+        var context = new ProcessContext();
+        context.setVariable("customerId", "123");
+
+        // Act & Assert
+        assertThrows(ClassCastException.class,
+                () -> context.getVariable("customerId", Integer.class));
     }
 }

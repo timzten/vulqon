@@ -56,7 +56,7 @@ public class IncrementCounter implements ProcessTask {
 
     @Override
     public void execute(ProcessContext context) {
-        Integer counter = (Integer) context.getVariable("counter");
+        Integer counter = context.getVariable("counter", Integer.class);
         context.setVariable("counter", counterService.increment(counter));
     }
 }
@@ -136,7 +136,7 @@ public class WorkflowController {
         var context = new ProcessContext();
         context.setVariable("counter", 0);
         processRegistry.startProcessInstanceByName("Test", context);
-        return (Integer) context.getVariable("counter");
+        return context.getVariable("counter", Integer.class);
     }
 }
 ```

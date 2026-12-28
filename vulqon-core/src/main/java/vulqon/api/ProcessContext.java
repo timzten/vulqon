@@ -3,6 +3,7 @@ package vulqon.api;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Stores the variables that belong to a process instance.
@@ -47,6 +48,21 @@ public class ProcessContext {
      */
     public Object getVariable(String key) {
         return this.context.get(key);
+    }
+
+    /**
+     * Returns the process variable with the requested type.
+     *
+     * @param key the variable name
+     * @param type the expected type of the variable
+     * @param <T> the expected type
+     * @return the stored value cast to the requested type, or {@code null} if no value exists
+     * @throws NullPointerException if {@code type} is {@code null}
+     * @throws ClassCastException if the stored value is not an instance of {@code type}
+     */
+    public <T> T getVariable(String key, Class<T> type) {
+        Objects.requireNonNull(type, "type must not be null");
+        return type.cast(this.context.get(key));
     }
 
     /**
