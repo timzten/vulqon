@@ -69,7 +69,7 @@ Save uncompressed XML with the `.drawio` extension. One `<diagram>` is one proce
 
 ## Sub-process element
 
-`link` is `data:page/id,` followed by the `id` of the target diagram. Both processes share the same context.
+The calling and target processes must be separate diagram pages in the same `.drawio` file. `link` is `data:page/id,` followed by the `id` of the target diagram. Both processes share the same context.
 
 ```xml
 <object label="Send invoice" type="process" data="" link="data:page/id,send-invoice" id="order-invoice">

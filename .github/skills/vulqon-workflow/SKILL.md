@@ -12,6 +12,7 @@ Work through the steps in order. Follow the host project's conventions for packa
 The plan is the executable diagram itself. Do not draw it in Mermaid, ASCII or any other notation.
 
 - Create or edit the `.drawio` file as described in [references/elements.md](references/elements.md), including the intended `className`, `data`, conditions and default connections. Keep existing IDs, styles and positions when editing.
+- Plan the process architecture so processes linked by a Process element are in the same `.drawio` file, each on its own diagram page.
 - Define task boundaries using the criteria in [Tasks](#3-tasks) before placing the task elements.
 - Follow every rule in [references/layout.md](references/layout.md) and run its geometry check before showing the diagram. A readable diagram is a requirement, not a nicety.
 - Do not write Java code or tests yet.
@@ -21,22 +22,25 @@ The plan is the executable diagram itself. Do not draw it in Mermaid, ASCII or a
 
 ## 2. Review
 
-Wait for the user's approval. Apply requested changes to the same file. The user may edit the diagram too, so re-read the file before continuing; it is the source of truth. If the flow has to change later, update the diagram and ask again.
+Wait for the user's approval unless they explicitly request skipping the diagram review. Apply requested changes to the same file. The user may edit the diagram too, so re-read the file before continuing; it is the source of truth. If the flow has to change later, update the diagram and ask again unless the user has requested skipping diagram reviews.
 
 ## 3. Tasks
 
 Implement one `ProcessTask` per distinct task, and reuse existing tasks where possible.
 
+After the diagram review is approved or skipped, implement the first task and its task-specific unit tests and run those tests. Unless the user explicitly requests skipping task implementation review, show the implementation and test file paths, ask whether the implementation is acceptable and wait for approval. Apply requested changes before asking again. Then implement the remaining tasks and their tests.
+
 Design tasks as narrow, cohesive and reusable building blocks:
 
 - Give each task one clearly named business or technical responsibility with a meaningful outcome. Separate independent responsibilities, such as validating an order, calculating its total and sending a confirmation.
 - Name each task class and its Java file with a meaningful name followed by the `Task` suffix, for example `IncrementCounterTask.java` for `IncrementCounterTask`.
+- Organize task classes into logical subpackages and directories by domain or responsibility instead of placing all tasks in one directory. Follow the host project's package conventions and mirror the packages in tests.
 - Keep operations that belong together to achieve that outcome in the same task; do not split every method call or trivial operation into its own diagram element.
 - Put sequencing, branching and repetition in the diagram, not in a task that orchestrates an entire workflow. Use Decisions for process routing.
 - Define each task's required context variables, outputs and side effects explicitly. Read and write only what the task needs, so its contract can be understood and tested independently.
 - Prefer existing tasks with the same responsibility and compatible contract. Avoid workflow-specific assumptions in reusable tasks, but do not add speculative configuration or abstractions solely for reuse.
 
-After diagram approval, put process variable names and process names in separate Java constants classes, reusing existing classes where appropriate. Use their `public static final String` constants throughout Java code and tests instead of hardcoded names. The diagram remains the source of truth: its process names, variable names in `data` and conditions, and the constants must match.
+After the diagram review is approved or skipped, put process variable names and process names in separate Java constants classes, reusing existing classes where appropriate. Use their `public static final String` constants throughout Java code and tests instead of hardcoded names. The diagram remains the source of truth: its process names, variable names in `data` and conditions, and the constants must match.
 
 For example, define these in separate files:
 
@@ -72,7 +76,7 @@ public class IncrementCounterTask implements ProcessTask {
 
 ## 4. Tests
 
-Follow [references/testing.md](references/testing.md).
+Create a separate test file for each task and implement that task's unit tests alongside the task, reusing an existing task-specific test file where available. After the first task's review is approved or skipped, add the process tests. Follow [references/testing.md](references/testing.md).
 
 ## 5. Verify
 

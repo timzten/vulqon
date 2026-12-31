@@ -39,7 +39,7 @@ With the Spring Boot starter, use `@SpringBootTest`, inject the `ProcessRegistry
 
 ## Coverage
 
-- One unit test per task: given context variables, assert the changes.
+- Use a separate test file for each task, for example `IncrementCounterTaskTest.java` for `IncrementCounterTask`. Implement the task's unit tests there, asserting its behavior given context variables.
 - Process tests that take every decision branch, including each default.
 - For loops, test zero or one iteration and several iterations.
 - Failures the process is expected to produce throw `ProcessExecutionException`.
