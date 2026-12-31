@@ -176,6 +176,32 @@ In the background, the corresponding process ID is stored in the element. The en
 
 ---
 
+## Validate Diagrams
+
+Call `registry.validate()` after loading to find errors such as missing
+connections, decisions without exactly one default connection, unreachable
+elements, or broken process links. It throws a `ProcessDefinitionException`
+listing all problems. Loading and running processes does not validate
+automatically, so call it from a test or at application startup.
+
+---
+
+## AI-Assisted Development
+
+The [`vulqon-workflow`](.github/skills/vulqon-workflow/SKILL.md) agent skill guides a
+coding assistant through planning the flow directly as a `.drawio` diagram,
+having you review it, implementing the tasks, and testing them. No MCP server is
+required; the [draw.io MCP server](https://github.com/jgraph/drawio-mcp) can
+optionally open the diagram in the editor. Copy the `.github/skills/vulqon-workflow`
+folder into the skills directory of your own project, for example
+`.github/skills/` for GitHub Copilot or `.claude/skills/` for Claude Code.
+
+The [`vulqon-examples`](vulqon-examples/) were built entirely using this skill.
+Only a few diagram adjustments were needed to improve their appearance and
+readability.
+
+---
+
 ## Element Properties
 
 The following table describes the available element properties, on which elements these can be used, valid values, and descriptions:

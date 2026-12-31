@@ -2,6 +2,7 @@ package vulqon.api;
 
 import vulqon.internal.core.ProcessDefinition;
 import vulqon.internal.core.ProcessInstance;
+import vulqon.internal.core.ProcessValidator;
 import vulqon.internal.drawio.DrawioParser;
 import vulqon.internal.drawio.DrawioProcessMapper;
 import vulqon.api.exceptions.DrawioImportException;
@@ -134,6 +135,24 @@ public class ProcessRegistry {
         } catch (IOException e) {
             throw new DrawioImportException(
                     "Could not read Draw.io files from directory '" + directory + "'", e);
+        }
+    }
+
+    /**
+     * Checks all loaded process definitions for structural errors, such as missing
+     * connections or decisions without a default. Loading and starting processes
+     * does not perform this check; call it from tests or at application startup.
+     *
+     * @throws ProcessDefinitionException listing all errors found
+     */
+    public void validate() {
+        var errors = processes.values().stream()
+                .flatMap(process -> ProcessValidator.validate(process, processes.keySet()).stream()
+                        .map(error -> "Process '" + process.name() + "': " + error))
+                .sorted()
+                .toList();
+        if (!errors.isEmpty()) {
+            throw new ProcessDefinitionException("Invalid process definitions:\n" + String.join("\n", errors));
         }
     }
 
