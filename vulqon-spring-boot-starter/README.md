@@ -15,7 +15,7 @@ Add the starter to a Spring Boot application's `pom.xml`:
 <dependency>
     <groupId>io.github.timzten</groupId>
     <artifactId>vulqon-spring-boot-starter</artifactId>
-    <version>0.1.10</version>
+    <version>0.1.11</version>
 </dependency>
 ```
 
